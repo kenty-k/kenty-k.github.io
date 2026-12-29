@@ -1,0 +1,11 @@
+dist/
+dist-e2e/
+.astro/
+.tools/
+node_modules/
+test-results/
+screenshots/
+qr/
+package-lock.json
+# Content is hand-written; Japanese paragraphs must stay on one line.
+src/content/
