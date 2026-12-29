@@ -13,6 +13,7 @@
 | 紹介文「製造現場で使えるロボットの学習技術を研究しています」、役職表記 | 公開してよい                                                                                                                                                             |
 | NTIRE 2024 Image Shadow Removal Challenge Report                       | 掲載する（順位は未確認なので書いていない）                                                                                                                               |
 | 勤務先名と Orimiru を同じサイトに載せること                            | よい                                                                                                                                                                     |
+| プロフィール写真                                                       | 提供済み。位置情報などを除いた切り抜き版 `src/assets/profile/kento.jpg` を使用（元ファイルは git の対象外）                                                              |
 | 研究室名                                                               | 浮田研究室（Intelligent Information Media Lab）を学歴に記載                                                                                                              |
 | 論文のページ番号                                                       | 調査済み。CVF の予稿集は pp. 864–873（CVF の PDF に印字、サイトがリンクしている版）、IEEE Xplore は pp. 855–864。どちらもその版では正しい。サイトは CVF の BibTeX のまま |
 
@@ -26,17 +27,16 @@
 
 ## C. あるとよいもの
 
-| #   | 情報                                                                                                 | 反映する場所                                                       |
-| --- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| 1   | プロフィール写真（本人のもの。正方形に近い、1000px 以上）                                            | `src/assets/profile/` に置き、`profile.ts` の `photo` に名前を書く |
-| 2   | Google Scholar のプロフィール URL（検索では確認できず）                                              | `links.googleScholar`                                              |
-| 3   | 職歴の開始年月                                                                                       | `src/content/experience/toyota-motor-corporation.md` の `start`    |
-| 4   | 学歴の在籍期間、学位（学士・修士など）、研究室名を載せるか                                           | `src/content/experience/toyota-technological-institute.md`         |
-| 5   | 英文 CV（PDF）を公開するか                                                                           | `public/downloads/` に置き、リンクを追加（要実装）                 |
-| 6   | 独自ドメイン                                                                                         | `site.config.json` の `customDomain`                               |
-| 7   | 他の論文・発表（国内会議など。網羅的には調べていません）                                             | `src/content/publications/`                                        |
-| 8   | 研究以外の関心について、話のきっかけになる具体的な一言（例: よく走る距離、行った国）。実際のことだけ | `src/content/interests/beyond.md` の `note`                        |
-| 9   | 使える言語・勤務地などを載せるか（海外の採用担当者向け）                                             | 要相談                                                             |
+| #   | 情報                                                                                                 | 反映する場所                                                    |
+| --- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| 2   | Google Scholar のプロフィール URL（検索では確認できず）                                              | `links.googleScholar`                                           |
+| 3   | 職歴の開始年月                                                                                       | `src/content/experience/toyota-motor-corporation.md` の `start` |
+| 4   | 学歴の在籍期間、学位（学士・修士など）、研究室名を載せるか                                           | `src/content/experience/toyota-technological-institute.md`      |
+| 5   | 英文 CV（PDF）を公開するか                                                                           | `public/downloads/` に置き、リンクを追加（要実装）              |
+| 6   | 独自ドメイン                                                                                         | `site.config.json` の `customDomain`                            |
+| 7   | 他の論文・発表（国内会議など。網羅的には調べていません）                                             | `src/content/publications/`                                     |
+| 8   | 研究以外の関心について、話のきっかけになる具体的な一言（例: よく走る距離、行った国）。実際のことだけ | `src/content/interests/beyond.md` の `note`                     |
+| 9   | 使える言語・勤務地などを載せるか（海外の採用担当者向け）                                             | 要相談                                                          |
 
 ## D. Orimiru 側で見つけた不具合（このサイトの外）
 
