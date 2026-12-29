@@ -1,8 +1,7 @@
-// Render the link-preview image (public/og.png, 1200×630) and the raster icons.
+// Render the link-preview image (public/og.png, 1200×630).
 //   node scripts/generate-og.mjs
 // Text is drawn with the fonts installed on this machine, so run it again and look at the
 // result after changing the name or role. The outputs are committed.
-import { writeFileSync, mkdirSync } from 'node:fs';
 import sharp from 'sharp';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -52,31 +51,5 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
 </svg>`;
 await sharp(Buffer.from(og)).png({ compressionLevel: 9 }).toFile(`${root}public/og.png`);
 
-const icon = (size) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#1c1d1f"/>
-  <rect x="14" y="14" width="22" height="22" rx="3" fill="#8fb4f0" opacity=".45"/>
-  <rect x="21" y="21" width="22" height="22" rx="3" fill="#8fb4f0" opacity=".7"/>
-  <rect x="28" y="28" width="22" height="22" rx="3" fill="#faf9f6"/>
-</svg>`;
-mkdirSync(`${root}public/icons`, { recursive: true });
-await sharp(Buffer.from(icon(180)))
-  .png()
-  .toFile(`${root}public/icons/apple-touch-icon.png`);
-// favicon.ico: a 32×32 PNG inside a minimal ICO container (accepted by all current browsers).
-const png32 = await sharp(Buffer.from(icon(32)))
-  .png()
-  .toBuffer();
-const header = Buffer.alloc(22);
-header.writeUInt16LE(0, 0);
-header.writeUInt16LE(1, 2);
-header.writeUInt16LE(1, 4);
-header.writeUInt8(32, 6);
-header.writeUInt8(32, 7);
-header.writeUInt8(0, 8);
-header.writeUInt8(0, 9);
-header.writeUInt16LE(1, 10);
-header.writeUInt16LE(32, 12);
-header.writeUInt32LE(png32.length, 14);
-header.writeUInt32LE(22, 18);
-writeFileSync(`${root}public/favicon.ico`, Buffer.concat([header, png32]));
-console.log('wrote public/og.png, public/icons/apple-touch-icon.png, public/favicon.ico');
+// Icons and the favicon come from the logo: see scripts/generate-logo.mjs.
+console.log('wrote public/og.png');

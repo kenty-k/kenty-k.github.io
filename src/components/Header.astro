@@ -1,6 +1,7 @@
 ---
 import { path, useT, type Locale } from '../i18n/index.ts';
 import { profile } from '../config/profile.ts';
+import mark from '../assets/logo/mark.png';
 import Controls from './Controls.astro';
 import Icon from './Icon.astro';
 interface Props {
@@ -23,7 +24,18 @@ const nav = [
 
 <header class="sticky top-0 z-40 border-b border-line/70 bg-bg/85 backdrop-blur-md">
   <div class="shell flex h-14 items-center justify-between gap-4">
-    <a href={home} class="text-[0.9375rem] font-semibold tracking-[-0.01em]" aria-label={`${profile.name} — home`}>
+    <a
+      href={home}
+      class="flex items-center gap-2.5 text-[0.9375rem] font-semibold tracking-[-0.01em]"
+      aria-label={`${profile.name} — home`}
+    >
+      {/* the logo is drawn as a mask, so it takes the text colour in both themes */}
+      <span
+        class="size-6 shrink-0 bg-current"
+        style={`mask: url(${mark.src}) center / contain no-repeat; -webkit-mask: url(${mark.src}) center / contain no-repeat;`}
+        aria-hidden="true"
+        data-logo
+      ></span>
       {profile.name}
     </a>
 

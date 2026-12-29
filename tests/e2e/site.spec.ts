@@ -14,6 +14,7 @@ test.describe('home', () => {
   test('shows who, what and the three ways forward on the first screen', async ({ page }) => {
     await page.goto('/en/');
     await expect(page.getByRole('heading', { level: 1, name: 'Kento Kawai' })).toBeVisible();
+    await expect(page.locator('header [data-logo]')).toBeVisible();
     await expect(page.getByText('AI & Robotics Research Engineer').first()).toBeVisible();
     await expect(page.getByText('Exploring how machines perceive, learn')).toBeVisible();
     await expect(page.getByRole('link', { name: /Explore my work/ })).toBeInViewport();
