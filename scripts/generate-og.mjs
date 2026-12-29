@@ -8,24 +8,34 @@ import sharp from 'sharp';
 const root = new URL('..', import.meta.url).pathname;
 const { profile } = await import('../src/config/profile.ts');
 
-// Same idea as the hero illustration: coarse shifted frames → one fine image.
-const scene = (x, y) => {
-  const r = Math.hypot(x - 0.42, y - 0.58);
-  return (0.5 + 0.5 * Math.cos(r * 21)) * Math.max(0, 1 - r * 1.15);
+// The same figure as the hero illustration (src/lib/burst.ts), drawn with the light palette.
+const { burst } = await import('../src/lib/burst.ts');
+const figure = () => {
+  const { S, ISO, top, baseY, cx, corners, layers, dots, r3 } = burst;
+  const guides = corners
+    .map(
+      ([x, y]) =>
+        `<line x1="${r3(x)}" y1="${r3(top + y)}" x2="${r3(x)}" y2="${r3(baseY + y)}" stroke="#c9c5bb" stroke-dasharray="2 4"/>`,
+    )
+    .join('');
+  const base = `<g transform="translate(${r3(cx)} ${baseY})"><g transform="${ISO}"><rect width="${S}" height="${S}" fill="#e6edf8" fill-opacity=".55"/>${dots
+    .map((d) => `<circle cx="${d.x}" cy="${d.y}" r="${d.r}" fill="#2a5aa7"/>`)
+    .join('')}<rect width="${S}" height="${S}" fill="none" stroke="#2a5aa7" stroke-width="1.2"/></g></g>`;
+  const planes = layers
+    .slice()
+    .reverse()
+    .map(
+      (l) =>
+        `<g transform="translate(${r3(cx)} ${baseY - l.lift})"><g transform="${ISO}"><g transform="translate(${l.ox} ${l.oy})"><rect width="${S}" height="${S}" fill="#faf9f6" fill-opacity=".86"/>${l.cells
+          .map(
+            (c) =>
+              `<rect x="${c.x + 1}" y="${c.y + 1}" width="${r3(l.size - 2)}" height="${r3(l.size - 2)}" rx="1.5" fill="#1c1d1f" opacity="${r3(0.04 + c.v * 0.42)}"/>`,
+          )
+          .join('')}<rect width="${S}" height="${S}" fill="none" stroke="#c9c5bb" stroke-width=".9"/></g></g></g>`,
+    )
+    .join('');
+  return guides + base + planes;
 };
-const cells = (n, size, dx, dy, fill, k) => {
-  let s = '';
-  const c = size / n;
-  for (let j = 0; j < n; j++)
-    for (let i = 0; i < n; i++) {
-      const v = scene((i + 0.5) / n + dx, (j + 0.5) / n + dy);
-      const pad = n < 12 ? 2 : 0;
-      s += `<rect x="${(i * c + pad).toFixed(1)}" y="${(j * c + pad).toFixed(1)}" width="${(c - 2 * pad + 0.3).toFixed(1)}" height="${(c - 2 * pad + 0.3).toFixed(1)}" rx="${pad}" fill="${fill}" opacity="${(0.05 + v * k).toFixed(3)}"/>`;
-    }
-  return s;
-};
-const frame = (ox, oy, dx, dy) =>
-  `<g transform="translate(${ox} ${oy})"><rect width="230" height="230" rx="5" fill="#faf9f6" stroke="#c9c5bb"/>${cells(7, 230, dx, dy, '#1c1d1f', 0.6)}</g>`;
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
@@ -38,11 +48,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
     <text x="80" y="494" font-size="36" font-weight="500">and interact with the physical world.</text>
     <text x="80" y="566" font-size="24" fill="#5c6066">Computer Vision · Robot Learning · Physical AI</text>
   </g>
-  <g transform="translate(800 96) scale(0.62)">
-    ${frame(0, 0, 0, 0)}${frame(22, 18, 0.07, 0)}${frame(44, 36, 0, 0.07)}${frame(66, 54, 0.07, 0.07)}
-  </g>
-  <path d="M1010 208 v44 M1000 242 l10 10 10 -10" fill="none" stroke="#5c6066" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <g transform="translate(905 280)"><rect width="210" height="210" rx="5" fill="#faf9f6"/>${cells(30, 210, 0, 0, '#2a5aa7', 0.92)}<rect width="210" height="210" rx="5" fill="none" stroke="#2a5aa7" stroke-width="2"/></g>
+  <g transform="translate(790 62) scale(1.22)">${figure()}</g>
 </svg>`;
 await sharp(Buffer.from(og)).png({ compressionLevel: 9 }).toFile(`${root}public/og.png`);
 
