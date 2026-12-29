@@ -1,0 +1,42 @@
+---
+/** Language switch + theme toggle, shared by the header, the footer and the card. */
+import { otherLocale, path, useT, type Locale } from '../i18n/index.ts';
+import Icon from './Icon.astro';
+interface Props {
+  lang: Locale;
+  page?: string;
+}
+const { lang, page } = Astro.props;
+const t = useT(lang);
+const other = otherLocale(lang);
+---
+
+<div class="flex items-center gap-1">
+  {page !== undefined && (
+    <a
+      href={path(`/${other}/${page}`)}
+      hreflang={other}
+      lang={other}
+      data-lang-switch={other}
+      class="inline-flex h-10 items-center rounded-md px-2.5 font-mono text-[0.8125rem] tracking-wide text-muted transition-colors hover:text-ink"
+    >
+      <span class:list={[lang === 'ja' && 'text-ink font-semibold']}>JA</span>
+      <span class="mx-1.5 opacity-40" aria-hidden="true">
+        /
+      </span>
+      <span class:list={[lang === 'en' && 'text-ink font-semibold']}>EN</span>
+      {/* visible text stays part of the accessible name: "JA / EN — Switch to …" */}
+      <span class="sr-only"> — {t('lang.switchLabel')}</span>
+    </a>
+  )}
+  <button
+    type="button"
+    data-theme-toggle
+    aria-label={t('theme.toggle')}
+    title={t('theme.toggle')}
+    class="inline-flex size-10 items-center justify-center rounded-md text-muted transition-colors hover:text-ink"
+  >
+    <Icon name="moon" class="dark:hidden" />
+    <Icon name="sun" class="hidden dark:block" />
+  </button>
+</div>

@@ -1,0 +1,66 @@
+---
+import { path, useT, type Locale } from '../i18n/index.ts';
+import { contactLinks, hasDirectContact } from '../lib/links.ts';
+import ExtLink from './ExtLink.astro';
+import Icon from './Icon.astro';
+import Section from './Section.astro';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const links = contactLinks();
+const row = 'group flex min-h-14 items-center justify-between gap-4 py-3';
+---
+
+<Section id="contact" index="07" title={t('contact.title')}>
+  <p class="max-w-prose text-[1.0625rem]">{t('contact.body')}</p>
+  {!hasDirectContact() && (
+    <p class="mt-4 max-w-prose text-[0.9375rem] text-muted" data-contact-pending>
+      {t('contact.pending')}
+    </p>
+  )}
+
+  <ul class="mt-8 max-w-[34rem] border-t border-line-strong" data-contact-links>
+    {links.map((l) => (
+      <li class="border-b border-line" data-contact={l.key}>
+        {l.external ? (
+          <ExtLink href={l.href} lang={lang} icon={false} class={row}>
+            <span class="font-medium group-hover:text-accent">{t(`contact.${l.key}`)}</span>
+            <span class="flex min-w-0 items-center gap-2 text-[0.875rem] text-muted">
+              <span class="truncate" lang="en">
+                {l.display}
+              </span>
+              <Icon name="external" size={16} class="shrink-0 group-hover:text-accent" />
+            </span>
+          </ExtLink>
+        ) : (
+          <a href={l.href} class={row}>
+            <span class="font-medium group-hover:text-accent">{t(`contact.${l.key}`)}</span>
+            <span class="flex min-w-0 items-center gap-2 text-[0.875rem] text-muted">
+              <span class="truncate">{l.display}</span>
+              <Icon name="mail" size={16} class="shrink-0 group-hover:text-accent" />
+            </span>
+          </a>
+        )}
+      </li>
+    ))}
+    <li class="border-b border-line">
+      <a href={path(`/${lang}/card/`)} class={row}>
+        <span class="font-medium group-hover:text-accent">{t('contact.card')}</span>
+        <Icon name="arrowRight" size={16} class="shrink-0 text-muted group-hover:text-accent" />
+      </a>
+    </li>
+  </ul>
+
+  <button
+    type="button"
+    class="btn mt-8"
+    data-share
+    data-share-title={t('share.title')}
+    data-share-copied={t('share.copied')}
+  >
+    <Icon name="share" size={16} />
+    <span data-share-label>{t('share.label')}</span>
+  </button>
+</Section>

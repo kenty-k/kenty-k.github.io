@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import { pick, useT, type Locale } from '../i18n/index.ts';
+import Section from './Section.astro';
+import Publications from './Publications.astro';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const areas = (await getCollection('interests'))
+  .map((e) => e.data)
+  .filter((d) => d.group === 'research')
+  .sort((a, b) => a.order - b.order);
+---
+
+<Section id="research" index="02" title={t('research.title')}>
+  <ol class="grid gap-x-10 gap-y-10 lg:grid-cols-3">
+    {areas.map((a, i) => (
+      <li class="border-t border-line-strong pt-5">
+        <p class="label" aria-hidden="true">
+          {String(i + 1).padStart(2, '0')}
+        </p>
+        <h3 class="tight mt-3 text-[1.1875rem] font-semibold tracking-[-0.01em]">{pick(a.title, lang)}</h3>
+        <p class="mt-2">{pick(a.goal, lang)}</p>
+        <p class="mt-4 text-[0.875rem] leading-relaxed text-muted" lang="en">
+          {a.topics.join(' · ')}
+        </p>
+      </li>
+    ))}
+  </ol>
+
+  <Publications lang={lang} />
+</Section>

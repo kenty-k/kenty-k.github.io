@@ -1,0 +1,164 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { pick, useT, type Locale } from '../i18n/index.ts';
+import ExtLink from './ExtLink.astro';
+import Icon from './Icon.astro';
+import Section from './Section.astro';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+// Only published projects are built; drafts stay in the repository.
+const projects = (await getCollection('projects', ({ data }) => data.status === 'published')).sort(
+  (a, b) => Number(b.data.featured) - Number(a.data.featured) || a.data.order - b.data.order,
+);
+---
+
+<Section id="projects" index="03" title={t('projects.title')} lead={t('projects.lead')}>
+  <div class="space-y-20">
+    {projects.map(({ id, data: p }) => (
+      <article data-project={id}>
+        <header class="max-w-prose">
+          {p.independent && (
+            <p class="label">
+              {t('projects.independent')} · {p.category}
+            </p>
+          )}
+          <h3 class="tight mt-3 text-[2rem] leading-tight font-semibold tracking-[-0.025em] md:text-[2.5rem]">
+            {p.title}
+            {lang === 'ja' && p.titleJa && (
+              <span class="ml-3 text-[1rem] font-normal tracking-normal text-muted">{p.titleJa}</span>
+            )}
+          </h3>
+          {p.tagline && <p class="tight mt-2 text-[1.1875rem] text-muted">{pick(p.tagline, lang)}</p>}
+          <p class="mt-6 text-[1.0625rem]">{pick(p.description, lang)}</p>
+        </header>
+
+        {p.spotlight && (
+          <div class="mt-10 grid items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+            {p.image && (
+              <figure>
+                <div class="overflow-hidden rounded-xl border border-line bg-surface">
+                  <Image
+                    src={p.image}
+                    alt={p.imageAlt ? pick(p.imageAlt, lang) : ''}
+                    widths={[480, 720, 960, 1433]}
+                    sizes="(min-width: 64rem) 34rem, 100vw"
+                    class="block h-auto w-full scale-[1.02]"
+                  />
+                </div>
+                <figcaption class="mt-3 text-[0.875rem] leading-relaxed text-muted">
+                  {p.imageCaption && pick(p.imageCaption, lang)}
+                  {p.imageCredit && (
+                    <span class="mt-1 block text-[0.75rem]" lang="en">
+                      {p.imageCredit}
+                    </span>
+                  )}
+                </figcaption>
+              </figure>
+            )}
+            <div>
+              <p class="label">{pick(p.spotlight.label, lang)}</p>
+              <h4 class="tight mt-3 text-[1.5rem] font-semibold tracking-[-0.015em]" lang="en">
+                {p.spotlight.title}
+              </h4>
+              <p class="mt-2 text-[1.0625rem]">{pick(p.spotlight.description, lang)}</p>
+              {p.spotlight.steps.length > 0 && (
+                <>
+                  <p class="label mt-7">{t('projects.howItWorks')}</p>
+                  <ol class="mt-3 space-y-2.5">
+                    {p.spotlight.steps.map((s, i) => (
+                      <li class="flex gap-3">
+                        <span class="mt-[0.3em] font-mono text-[0.8125rem] leading-none text-muted" aria-hidden="true">
+                          {i + 1}
+                        </span>
+                        <span class="text-[0.9375rem]">{pick(s, lang)}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </>
+              )}
+              <div class="mt-7 flex flex-wrap gap-3">
+                <ExtLink href={p.spotlight.url} lang={lang} class="btn btn-primary" icon={false} data-cta="spotlight">
+                  <Icon name="play" size={15} />
+                  {t('projects.tryDemo')}
+                </ExtLink>
+              </div>
+              {p.spotlight.note && (
+                <p class="mt-5 text-[0.8125rem] leading-relaxed text-muted">{pick(p.spotlight.note, lang)}</p>
+              )}
+            </div>
+          </div>
+        )}
+
+        {p.demos.length > 0 && (
+          <div class="mt-14">
+            <h4 class="label">{t('projects.moreDemos')}</h4>
+            {p.demosNote && (
+              <p class="mt-3 max-w-prose text-[0.875rem] leading-relaxed text-muted">{pick(p.demosNote, lang)}</p>
+            )}
+            <ul class="mt-4 grid gap-x-10 border-t border-line sm:grid-cols-2 xl:grid-cols-3">
+              {p.demos.map((d) => (
+                <li class="border-b border-line">
+                  <ExtLink
+                    href={d.url}
+                    lang={lang}
+                    icon={false}
+                    class="group flex h-full items-start justify-between gap-4 py-4"
+                  >
+                    <span>
+                      <span class="font-medium group-hover:text-accent" lang="en">
+                        {d.title}
+                      </span>
+                      {d.beta && (
+                        <span class="ml-2 font-mono text-[0.6875rem] tracking-wider text-muted uppercase">
+                          {t('projects.beta')}
+                        </span>
+                      )}
+                      <span class="mt-0.5 block text-[0.875rem] leading-relaxed text-muted">
+                        {pick(d.description, lang)}
+                      </span>
+                    </span>
+                    <Icon
+                      name="external"
+                      size={16}
+                      class="mt-1.5 shrink-0 text-muted transition-colors group-hover:text-accent"
+                    />
+                  </ExtLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <footer class="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+          {p.technologies.length > 0 && (
+            <p class="text-[0.875rem] text-muted">
+              <span class="label mr-2">{t('projects.builtWith')}</span>
+              <span lang="en">{p.technologies.join(' · ')}</span>
+            </p>
+          )}
+          <p class="flex flex-wrap gap-x-5 gap-y-2 text-[0.9375rem]">
+            {p.projectUrl && (
+              <ExtLink href={p.projectUrl} lang={lang} class="link" data-cta="project">
+                {t('projects.viewProject')}
+              </ExtLink>
+            )}
+            {!p.spotlight && p.demoUrl && (
+              <ExtLink href={p.demoUrl} lang={lang} class="link">
+                {t('projects.tryDemo')}
+              </ExtLink>
+            )}
+            {p.githubUrl && (
+              <ExtLink href={p.githubUrl} lang={lang} class="link">
+                {t('projects.github')}
+              </ExtLink>
+            )}
+          </p>
+        </footer>
+      </article>
+    ))}
+  </div>
+</Section>

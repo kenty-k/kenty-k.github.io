@@ -1,0 +1,148 @@
+---
+/**
+ * Quick Profile — the page a business-card QR code opens.
+ * Everything important fits on the first phone screen: who, what, demo, save contact.
+ */
+import { Image } from 'astro:assets';
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Controls from '../../components/Controls.astro';
+import ExtLink from '../../components/ExtLink.astro';
+import Icon from '../../components/Icon.astro';
+import { profile } from '../../config/profile.ts';
+import { locales, path, useT, type Locale } from '../../i18n/index.ts';
+import { contactLinks } from '../../lib/links.ts';
+import { profilePhoto } from '../../lib/photo.ts';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Locale;
+const t = useT(lang);
+const about = await getEntry('about', lang);
+if (!about) throw new Error(`src/content/about/${lang}.md is missing`);
+const photo = profilePhoto();
+const hooks = (await getCollection('interests')).flatMap((e) =>
+  e.data.group === 'beyond' ? e.data.items.map((i) => i.title[lang]) : [],
+);
+const links = contactLinks(undefined, ['linkedin', 'github', 'email', 'googleScholar', 'x', 'orimiru']);
+const primary = lang === 'ja' ? profile.nameJa : profile.name;
+const secondary = lang === 'ja' ? profile.name : profile.nameJa;
+const title = `${primary} — ${t('card.title')}`;
+const row = 'group flex min-h-13 items-center justify-between gap-4 py-3';
+---
+
+<Base lang={lang} title={title} description={about.data.metaDescription} page="card/" chrome={false}>
+  <div class="mx-auto flex min-h-dvh w-full max-w-[27rem] flex-col px-5 pt-3 pb-8">
+    <div class="flex items-center justify-between">
+      <p class="label">{t('card.title')}</p>
+      <Controls lang={lang} page="card/" />
+    </div>
+
+    <header class="mt-4 flex items-center gap-4">
+      {photo ? (
+        <Image
+          src={photo}
+          alt={profile.name}
+          width={72}
+          height={72}
+          densities={[1, 2]}
+          loading="eager"
+          class="size-[4.5rem] shrink-0 rounded-full object-cover ring-1 ring-line"
+          data-profile-photo
+        />
+      ) : (
+        <span
+          class="flex size-[4.5rem] shrink-0 items-center justify-center rounded-full bg-ink text-[1.375rem] font-semibold tracking-[-0.02em] text-bg"
+          aria-hidden="true"
+          data-monogram
+        >
+          KK
+        </span>
+      )}
+      <div class="min-w-0">
+        <h1 class="tight text-[1.75rem] leading-tight font-semibold tracking-[-0.025em]">{primary}</h1>
+        <p class="text-[0.9375rem] text-muted" lang={lang === 'ja' ? 'en' : 'ja'}>
+          {secondary}
+        </p>
+      </div>
+    </header>
+    <p class="mt-4 font-medium">{profile.role[lang]}</p>
+    <p class="mt-1.5 text-[0.9375rem] text-muted">{about.data.intro}</p>
+    <p class="mt-2 text-[0.9375rem] font-medium">{t('card.invite')}</p>
+
+    <div class="mt-6 grid gap-2.5">
+      <ExtLink
+        href={profile.demoUrl}
+        lang={lang}
+        icon={false}
+        class="btn btn-primary min-h-[3.75rem] flex-col gap-0.5 text-center"
+        data-card="demo"
+      >
+        <span class="flex items-center gap-2 text-[1rem]">
+          <Icon name="play" size={15} />
+          {t('card.demo')}
+        </span>
+        <span class="text-[0.75rem] font-normal opacity-80">{t('card.demo.sub')}</span>
+      </ExtLink>
+      <div class="grid grid-cols-2 gap-2.5">
+        <a href={path('/downloads/kento-kawai.vcf')} download="kento-kawai.vcf" class="btn min-h-12" data-card="vcard">
+          <Icon name="download" size={16} />
+          {t('card.save')}
+        </a>
+        <a href={path(`/${lang}/`)} class="btn min-h-12" data-card="full">
+          <Icon name="user" size={16} />
+          {t('card.full')}
+        </a>
+      </div>
+    </div>
+
+    <h2 class="label mt-8">{t('card.links')}</h2>
+    <ul class="mt-2 border-t border-line-strong" data-card-links>
+      {links.map((l) => (
+        <li class="border-b border-line" data-contact={l.key}>
+          {l.external ? (
+            <ExtLink href={l.href} lang={lang} icon={false} class={row}>
+              <span class="font-medium">{t(`contact.${l.key}`)}</span>
+              <span class="flex min-w-0 items-center gap-2 text-[0.8125rem] text-muted">
+                <span class="truncate" lang="en">
+                  {l.display}
+                </span>
+                <Icon name="external" size={16} class="shrink-0" />
+              </span>
+            </ExtLink>
+          ) : (
+            <a href={l.href} class={row}>
+              <span class="font-medium">{t(`contact.${l.key}`)}</span>
+              <span class="flex min-w-0 items-center gap-2 text-[0.8125rem] text-muted">
+                <span class="truncate">{l.display}</span>
+                <Icon name="mail" size={16} class="shrink-0" />
+              </span>
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+
+    {hooks.length > 0 && (
+      <p class="mt-6 text-[0.875rem] text-muted" data-card-hooks>
+        <span class="label mr-2">{t('card.hooks')}</span>
+        {hooks.join(' · ')}
+      </p>
+    )}
+
+    <button
+      type="button"
+      class="btn mt-6 w-full"
+      data-share
+      data-share-title={t('share.title')}
+      data-share-copied={t('share.copied')}
+    >
+      <Icon name="share" size={16} />
+      <span data-share-label>{t('card.share')}</span>
+    </button>
+
+    <p class="mt-auto pt-8 text-[0.6875rem] leading-relaxed text-muted">{t('footer.disclaimer')}</p>
+  </div>
+</Base>

@@ -1,0 +1,21 @@
+---
+/** External link: opens in a new tab, safe rel, announced to screen readers. */
+import type { Locale } from '../i18n/index.ts';
+import { useT } from '../i18n/index.ts';
+import Icon from './Icon.astro';
+interface Props {
+  href: string;
+  lang: Locale;
+  class?: string;
+  icon?: boolean;
+  [key: string]: unknown;
+}
+const { href, lang, class: className, icon = true, ...rest } = Astro.props;
+const t = useT(lang);
+---
+
+<a href={href} target="_blank" rel="noopener noreferrer" class={className} {...rest}>
+  <slot />
+  {icon && <Icon name="external" size={14} class="ml-0.5 inline-block shrink-0 -translate-y-px" />}
+  <span class="sr-only">{t('external')}</span>
+</a>

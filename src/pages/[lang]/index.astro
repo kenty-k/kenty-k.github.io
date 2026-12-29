@@ -1,0 +1,33 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import About from '../../components/About.astro';
+import Research from '../../components/Research.astro';
+import Projects from '../../components/Projects.astro';
+import Experience from '../../components/Experience.astro';
+import Beyond from '../../components/Beyond.astro';
+import Contact from '../../components/Contact.astro';
+import { profile } from '../../config/profile.ts';
+import { locales, type Locale } from '../../i18n/index.ts';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Locale;
+const about = await getEntry('about', lang);
+if (!about) throw new Error(`src/content/about/${lang}.md is missing`);
+const title =
+  lang === 'ja' ? `${profile.nameJa}（${profile.name}）— ${profile.role.ja}` : `${profile.name} — ${profile.role.en}`;
+---
+
+<Base lang={lang} title={title} description={about.data.metaDescription} page="" person>
+  <Hero lang={lang} headline={about.data.headline} intro={about.data.intro} />
+  <About lang={lang} entry={about} />
+  <Research lang={lang} />
+  <Projects lang={lang} />
+  <Experience lang={lang} />
+  <Beyond lang={lang} />
+  <Contact lang={lang} />
+</Base>

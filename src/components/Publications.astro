@@ -1,0 +1,116 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { pick, useT, type Locale } from '../i18n/index.ts';
+import ExtLink from './ExtLink.astro';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+// Drafts never reach the public build.
+const pubs = (await getCollection('publications', ({ data }) => !data.draft)).sort(
+  (a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.year - a.data.year,
+);
+---
+
+{pubs.length > 0 && (
+  <div class="mt-16 md:mt-20" id="publications">
+    <h3 class="tight text-[1.25rem] font-semibold tracking-[-0.01em]">{t('publications.title')}</h3>
+    <ul class="mt-6 divide-y divide-line border-y border-line">
+      {pubs.map(({ id, data: p }) => {
+        const links = [
+          { href: p.pdfUrl, label: t('publications.pdf') },
+          { href: p.arxivUrl, label: t('publications.arxiv') },
+          { href: p.projectUrl, label: t('publications.project') },
+          { href: p.githubUrl, label: t('publications.code') },
+          { href: p.doiUrl, label: t('publications.doi') },
+        ].filter((l): l is { href: string; label: string } => Boolean(l.href));
+        return (
+          <li class="grid gap-x-8 gap-y-3 py-7 md:grid-cols-[9rem_minmax(0,1fr)]" data-publication={id}>
+            <div>
+              <p class="font-mono text-[0.8125rem] leading-relaxed text-muted" lang="en">
+                {p.venueShort ?? p.venue}
+              </p>
+              {p.kind !== 'paper' && <p class="mt-1 text-[0.8125rem] text-muted">{t(`publications.kind.${p.kind}`)}</p>}
+              {p.image && (
+                <figure class="mt-4">
+                  <Image
+                    src={p.image}
+                    alt={p.imageAlt ? pick(p.imageAlt, lang) : ''}
+                    width={288}
+                    class="rounded-md border border-line"
+                  />
+                  {p.imageCredit && (
+                    <figcaption class="mt-1 text-[0.6875rem] leading-snug text-muted">{p.imageCredit}</figcaption>
+                  )}
+                </figure>
+              )}
+            </div>
+            <div class="max-w-prose">
+              <h4 class="tight text-[1.125rem] leading-snug font-semibold tracking-[-0.01em]" lang="en">
+                {p.title}
+              </h4>
+              <p class="mt-2 text-[0.9375rem] text-muted" lang="en">
+                {p.authors.map((a, i) => (
+                  <>
+                    {a === p.highlightAuthor ? <strong class="font-semibold text-ink">{a}</strong> : a}
+                    {i < p.authors.length - 1 && ', '}
+                  </>
+                ))}
+              </p>
+              <p class="mt-1 text-[0.875rem] text-muted" lang="en">
+                {p.venue}, {p.year}
+              </p>
+              <p class="mt-4">
+                <span class="label mr-2">{t('publications.plain')}</span>
+                {pick(p.summary, lang)}
+              </p>
+              {p.technical && (
+                <p class="mt-3 text-[0.9375rem] text-muted">
+                  <span class="label mr-2">{t('publications.technical')}</span>
+                  {pick(p.technical, lang)}
+                </p>
+              )}
+              <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[0.9375rem]">
+                {links.map((l) => (
+                  <li>
+                    <ExtLink href={l.href} lang={lang} class="link">
+                      {l.label}
+                    </ExtLink>
+                  </li>
+                ))}
+              </ul>
+              {p.bibtex && (
+                <details class="group mt-3 text-[0.9375rem]">
+                  <summary class="link inline-flex min-h-8 cursor-pointer list-none items-center [&::-webkit-details-marker]:hidden">
+                    {t('publications.bibtex')}
+                    <span class="ml-1 transition-transform group-open:rotate-90" aria-hidden="true">
+                      ›
+                    </span>
+                  </summary>
+                  <div class="relative mt-2">
+                    <pre
+                      id={`bibtex-${id}`}
+                      tabindex="0"
+                      class="overflow-x-auto rounded-lg border border-line bg-surface p-4 pr-20 font-mono text-[0.75rem] leading-relaxed"
+                      lang="en"
+                    >{p.bibtex.trim()}</pre>
+                    <button
+                      type="button"
+                      data-copy-target={`bibtex-${id}`}
+                      data-copied={t('publications.copied')}
+                      class="absolute top-2 right-2 rounded-md border border-line-strong bg-bg px-2.5 py-1 text-[0.75rem] hover:border-ink"
+                    >
+                      {t('publications.copy')}
+                    </button>
+                  </div>
+                </details>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+)}

@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import { useT, type Locale } from '../i18n/index.ts';
+import Section from './Section.astro';
+interface Props {
+  lang: Locale;
+  entry: CollectionEntry<'about'>;
+}
+const { lang, entry } = Astro.props;
+const t = useT(lang);
+const { Content } = await render(entry);
+---
+
+<Section id="about" index="01" title={t('about.title')}>
+  <div class="prose-body max-w-prose text-[1.0625rem]">
+    <Content />
+  </div>
+
+  {entry.data.beliefs.length > 0 && (
+    <div class="mt-12 max-w-prose">
+      <p class="mb-3 text-[0.8125rem] text-muted">{t('about.beliefs.note')}</p>
+      <dl class="divide-y divide-line border-y border-line">
+        {entry.data.beliefs.map((b) => (
+          <div class="grid gap-x-8 gap-y-1 py-5 sm:grid-cols-[9rem_minmax(0,1fr)]">
+            <dt class="label pt-1">{b.label}</dt>
+            <dd>{b.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  )}
+</Section>

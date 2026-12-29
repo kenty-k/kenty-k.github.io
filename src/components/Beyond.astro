@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import { pick, useT, type Locale } from '../i18n/index.ts';
+import Section from './Section.astro';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const entries = (await getCollection('interests')).map((e) => e.data);
+const beyond = entries.flatMap((d) => (d.group === 'beyond' ? d.items : []));
+const exploring = entries.flatMap((d) => (d.group === 'exploring' ? d.items : []));
+---
+
+{exploring.length > 0 && (
+  <Section id="exploring" index="05" title={t('exploring.title')}>
+    <ul class="max-w-[46rem] border-t border-line-strong">
+      {exploring.map((q) => (
+        <li class="grid items-baseline gap-x-8 gap-y-1 border-b border-line py-5 sm:grid-cols-[6.5rem_minmax(0,1fr)]">
+          <span class="label">{t(`exploring.${q.lens}`)}</span>
+          <span class="tight text-[1.1875rem] leading-snug font-medium tracking-[-0.01em] md:text-[1.3125rem]">
+            {pick(q.question, lang)}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </Section>
+)}
+
+{beyond.length > 0 && (
+  <Section id="beyond" index="06" title={t('beyond.title')} lead={t('beyond.lead')}>
+    <ul class="grid max-w-[46rem] grid-cols-2 gap-x-10 border-t border-line-strong sm:grid-cols-3">
+      {beyond.map((b) => (
+        <li class="border-b border-line py-4">
+          <span class="font-medium">{pick(b.title, lang)}</span>
+          {b.note && <span class="mt-0.5 block text-[0.875rem] text-muted">{pick(b.note, lang)}</span>}
+        </li>
+      ))}
+    </ul>
+  </Section>
+)}

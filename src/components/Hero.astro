@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import { profile } from '../config/profile.ts';
+import { useT, type Locale } from '../i18n/index.ts';
+import { profilePhoto } from '../lib/photo.ts';
+import BurstVisual from './BurstVisual.astro';
+import ExtLink from './ExtLink.astro';
+import Icon from './Icon.astro';
+interface Props {
+  lang: Locale;
+  headline: string;
+  intro: string;
+}
+const { lang, headline, intro } = Astro.props;
+const t = useT(lang);
+const photo = profilePhoto();
+// English page: Latin name first, kanji as the companion. Japanese page: the reverse.
+const primary = lang === 'ja' ? profile.nameJa : profile.name;
+const secondary = lang === 'ja' ? profile.name : profile.nameJa;
+---
+
+<section class="shell pt-12 pb-16 md:pt-20 md:pb-24" aria-labelledby="hero-name">
+  <div class="grid items-center gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+    <div>
+      {photo && (
+        <Image
+          src={photo}
+          alt={profile.name}
+          width={112}
+          height={112}
+          densities={[1, 2]}
+          loading="eager"
+          class="mb-7 size-24 rounded-full object-cover ring-1 ring-line md:size-28"
+          data-profile-photo
+        />
+      )}
+      <p class="label">{profile.role[lang]}</p>
+      <h1
+        id="hero-name"
+        class="tight mt-4 text-[2.75rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-[3.5rem] md:text-[4.25rem]"
+      >
+        {primary}
+      </h1>
+      <p class="mt-2 text-[1.0625rem] text-muted" lang={lang === 'ja' ? 'en' : 'ja'}>
+        {secondary}
+      </p>
+      <p class="tight mt-8 max-w-[34rem] text-[1.375rem] leading-[1.4] font-medium tracking-[-0.01em] md:text-[1.625rem]">
+        {headline}
+      </p>
+      <p class="mt-5 max-w-[34rem] text-[1.0625rem] text-muted">{intro}</p>
+
+      <div class="mt-9 flex flex-wrap items-center gap-3">
+        <a href="#research" class="btn btn-primary">
+          {t('hero.cta.work')}
+          <Icon name="arrowDown" size={16} />
+        </a>
+        <ExtLink href={profile.demoUrl} lang={lang} class="btn" icon={false} data-cta="demo">
+          {t('hero.cta.demo')}
+          <Icon name="external" size={16} />
+        </ExtLink>
+        <a href="#contact" class="link px-2 py-2 text-[0.9375rem]">
+          {t('hero.cta.contact')}
+        </a>
+      </div>
+    </div>
+
+    <div class="max-w-[26rem] lg:justify-self-end">
+      <BurstVisual lang={lang} />
+    </div>
+  </div>
+</section>

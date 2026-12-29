@@ -1,0 +1,30 @@
+---
+/** One static 404 for the whole site (GitHub Pages serves /404.html): both languages shown. */
+import Base from '../layouts/Base.astro';
+import { path, useT } from '../i18n/index.ts';
+const en = useT('en');
+const ja = useT('ja');
+---
+
+<Base lang="en" title={`${en('notFound.title')} — Kento Kawai`} description={en('notFound.body')} noindex>
+  <section class="shell py-24 md:py-32">
+    <p class="label">404</p>
+    <h1 class="tight mt-4 text-[2.25rem] font-semibold tracking-[-0.025em] md:text-[3rem]">{en('notFound.title')}</h1>
+    <p class="mt-4 max-w-prose text-muted">{en('notFound.body')}</p>
+    <p class="mt-6">
+      <a class="btn btn-primary" href={path('/en/')}>
+        {en('notFound.home')}
+      </a>
+    </p>
+
+    <div class="mt-14 border-t border-line pt-10" lang="ja">
+      <h2 class="tight text-[1.5rem] font-semibold">{ja('notFound.title')}</h2>
+      <p class="mt-3 max-w-prose text-muted">{ja('notFound.body')}</p>
+      <p class="mt-6">
+        <a class="btn" href={path('/ja/')}>
+          {ja('notFound.home')}
+        </a>
+      </p>
+    </div>
+  </section>
+</Base>

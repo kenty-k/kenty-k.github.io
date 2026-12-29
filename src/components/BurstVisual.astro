@@ -1,0 +1,150 @@
+---
+/**
+ * Original concept illustration of burst super-resolution:
+ * four coarse, slightly shifted samplings of one scene → one finely sampled image.
+ * The pattern is computed here (no image asset, no experimental data).
+ */
+import type { Locale } from '../i18n/index.ts';
+import { useT } from '../i18n/index.ts';
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+
+// The "scene": soft concentric rings, value in 0..1 for a point in the unit square.
+const scene = (x: number, y: number) => {
+  const r = Math.hypot(x - 0.42, y - 0.58);
+  const rings = 0.5 + 0.5 * Math.cos(r * 21);
+  const fade = Math.max(0, 1 - r * 1.15);
+  return rings * fade;
+};
+
+function grid(n: number, dx = 0, dy = 0, taps = 1) {
+  const cells: { x: number; y: number; v: number }[] = [];
+  for (let j = 0; j < n; j++) {
+    for (let i = 0; i < n; i++) {
+      // Average `taps`×`taps` points inside the cell — a coarse pixel blurs fine detail.
+      let sum = 0;
+      for (let a = 0; a < taps; a++) {
+        for (let b = 0; b < taps; b++) {
+          sum += scene((i + (a + 0.5) / taps) / n + dx, (j + (b + 0.5) / taps) / n + dy);
+        }
+      }
+      cells.push({ x: i, y: j, v: +(sum / (taps * taps)).toFixed(3) });
+    }
+  }
+  return cells;
+}
+
+const COARSE = 7;
+const FINE = 28;
+const shift = 1 / COARSE / 2;
+const frames = [
+  { cells: grid(COARSE, 0, 0, 4), ox: 0, oy: 0 },
+  { cells: grid(COARSE, shift, 0, 4), ox: 14, oy: 12 },
+  { cells: grid(COARSE, 0, shift, 4), ox: 28, oy: 24 },
+  { cells: grid(COARSE, shift, shift, 4), ox: 42, oy: 36 },
+];
+const fine = grid(FINE);
+const S = 140; // frame size in px
+const cs = S / COARSE;
+const fs = S / FINE;
+---
+
+<figure class="burst">
+  <svg viewBox="0 0 420 204" role="img" aria-label={t('hero.visual.caption')} class="block h-auto w-full">
+    <!-- low-resolution observations, each sampled at a slightly different offset -->
+    {frames.map((f, k) => (
+      <g transform={`translate(${f.ox} ${f.oy})`} class="frame" style={`--k:${k}`}>
+        <rect width={S} height={S} rx="3" class="frame-bg" />
+        {f.cells.map((c) => (
+          <rect
+            x={c.x * cs + 0.75}
+            y={c.y * cs + 0.75}
+            width={cs - 1.5}
+            height={cs - 1.5}
+            rx="1.5"
+            fill="currentColor"
+            opacity={(0.06 + c.v * 0.6).toFixed(3)}
+          />
+        ))}
+        <rect width={S} height={S} rx="3" class="frame-edge" />
+      </g>
+    ))}
+    <!-- arrow -->
+    <g class="arrow" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M204 100h36M232 92l8 8-8 8" />
+    </g>
+    <!-- restored image -->
+    <g transform="translate(264 30)">
+      <rect width={S} height={S} rx="3" class="frame-bg" />
+      {/* cells overlap slightly so no hairline seams show between neighbours */}
+      {fine.map((c) => (
+        <rect
+          x={c.x * fs}
+          y={c.y * fs}
+          width={fs + 0.45}
+          height={fs + 0.45}
+          class="fine"
+          opacity={(0.04 + c.v * 0.92).toFixed(3)}
+        />
+      ))}
+      <rect width={S} height={S} rx="3" class="frame-edge strong" />
+    </g>
+    <text x="0" y="199" class="cap">
+      {t('hero.visual.observations')} ×4
+    </text>
+    <text x="264" y="199" class="cap">
+      {t('hero.visual.result')}
+    </text>
+  </svg>
+  <figcaption class="mt-3 text-[0.8125rem] leading-relaxed text-muted">
+    {t('hero.visual.caption')}
+    <span class="block text-[0.75rem]">{t('hero.visual.note')}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .burst svg {
+    color: var(--c-ink);
+  }
+  .frame-bg {
+    fill: var(--c-bg);
+  }
+  .frame-edge {
+    fill: none;
+    stroke: var(--c-line-strong);
+    stroke-width: 1;
+  }
+  .frame-edge.strong {
+    stroke: var(--c-accent);
+    stroke-width: 1.25;
+  }
+  .fine {
+    fill: var(--c-accent);
+  }
+  .arrow {
+    stroke: var(--c-muted);
+  }
+  .cap {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    fill: var(--c-muted);
+  }
+  /* One gentle settle on load — the frames slide into their stacked offsets. */
+  @media (prefers-reduced-motion: no-preference) {
+    .frame {
+      animation: settle 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-delay: calc(var(--k) * 90ms);
+    }
+    @keyframes settle {
+      from {
+        opacity: 0;
+        translate: calc(var(--k) * -10px) calc(var(--k) * -8px);
+      }
+    }
+  }
+</style>
