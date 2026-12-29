@@ -27,7 +27,7 @@ export const profile = {
 
   links: {
     /** Personal e-mail (not the employer's). Example: 'name@example.com' */
-    email: 'kentokawai3@gmail.com',
+    email: 'kento.kawai.work@gmail.com',
     linkedin: 'https://www.linkedin.com/in/kento-kawai-80744936a/',
     /** Personal GitHub profile URL. */
     github: 'https://github.com/kenty-k',

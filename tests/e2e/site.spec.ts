@@ -147,7 +147,10 @@ test.describe('home', () => {
   test('configured contact details are shown; unset ones are hidden, never faked', async ({ page }) => {
     await page.goto('/en/');
     const contact = page.locator('#contact');
-    await expect(contact.locator('[data-contact="email"] a')).toHaveAttribute('href', 'mailto:kentokawai3@gmail.com');
+    await expect(contact.locator('[data-contact="email"] a')).toHaveAttribute(
+      'href',
+      'mailto:kento.kawai.work@gmail.com',
+    );
     await expect(contact.locator('[data-contact="github"] a')).toHaveAttribute('href', 'https://github.com/kenty-k');
     await expect(contact.locator('[data-contact="orimiru"]')).toBeVisible();
     await expect(contact.locator('[data-contact-pending]')).toHaveCount(0);
@@ -282,7 +285,7 @@ test.describe('quick profile card', () => {
     expect(text).toContain('河合 健斗');
     expect(text).toContain('https://orimiru.github.io/vision-playground/');
     expect(text.trimEnd()).toMatch(/END:VCARD$/);
-    expect(text).toContain('EMAIL;TYPE=INTERNET:kentokawai3@gmail.com');
+    expect(text).toContain('EMAIL;TYPE=INTERNET:kento.kawai.work@gmail.com');
     expect(text).toContain('https://github.com/kenty-k');
     expect(text).not.toMatch(/^(TEL|ADR|BDAY|ORG)[;:]/m);
     expect(text).not.toMatch(/toyota\.co\.jp/i);
