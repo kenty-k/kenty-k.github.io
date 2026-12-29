@@ -4,15 +4,13 @@
 
 ## 本人の対応待ち（`MISSING_INFO.md`）
 
-- [ ] 公開してよいかの指示（push・リポジトリ作成・Pages の有効化）
 - [ ] Orimiru の GitHub リンク先の確認（A-1）、GitHub のプロフィール文の更新（A-2）
 
 ## 公開時にやること（`DEPLOYMENT.md`）
 
-- [ ] 個人アカウントでリポジトリを作成して push（本人の指示があってから）
-- [ ] Pages を有効化、Actions の成功を確認
+- [x] リポジトリ `kenty-k/kenty-k.github.io` を作成して push、Actions のデプロイ成功を確認（2026-12-29）
 - [ ] 実機（iPhone・Android）で表示、vCard の取り込み、共有を確認
-- [ ] `npm run generate:qr` → 読み取り確認 → 名刺へ
+- [ ] `qr/` の QR コード（生成済み）をスマホで読み取り確認 → 名刺へ
 
 ## あとで検討
 

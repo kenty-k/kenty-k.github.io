@@ -2,6 +2,9 @@
 
 ## 0.1.1 — 2026-12-29
 
+- Published at https://kenty-k.github.io/ (GitHub Pages via Actions).
+- Profile photo added (cropped copy without metadata); the build now rejects images carrying EXIF.
+
 - Public URL set to `https://kenty-k.github.io/`; e-mail, LinkedIn and GitHub links added.
 - NTIRE 2024 Image Shadow Removal Challenge Report published (was a draft).
 - Lab name added to the education entry; page-number difference between CVF and IEEE documented.
