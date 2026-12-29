@@ -1,149 +1,174 @@
 ---
 /**
- * Original concept illustration of burst super-resolution:
- * four coarse, slightly shifted samplings of one scene → one finely sampled image.
- * The pattern is computed here (no image asset, no experimental data).
+ * Hero illustration — purely decorative, no caption.
+ * Four coarse, slightly shifted samplings of one scene float above the plane they
+ * resolve into: the idea behind burst super-resolution, drawn as an isometric stack.
+ * Everything is computed here (no image asset, no experimental data).
  */
-import type { Locale } from '../i18n/index.ts';
-import { useT } from '../i18n/index.ts';
-interface Props {
-  lang: Locale;
-}
-const { lang } = Astro.props;
-const t = useT(lang);
 
-// The "scene": soft concentric rings, value in 0..1 for a point in the unit square.
+// The "scene": two interfering ripples, value 0..1 over the unit square.
 const scene = (x: number, y: number) => {
-  const r = Math.hypot(x - 0.42, y - 0.58);
-  const rings = 0.5 + 0.5 * Math.cos(r * 21);
-  const fade = Math.max(0, 1 - r * 1.15);
-  return rings * fade;
+  const a = Math.cos(Math.hypot(x - 0.3, y - 0.36) * 19);
+  const b = Math.cos(Math.hypot(x - 0.76, y - 0.7) * 15);
+  const edge = Math.min(x, y, 1 - x, 1 - y);
+  return Math.max(0, Math.min(1, (0.5 + 0.27 * a + 0.23 * b) * Math.min(1, edge * 9 + 0.25)));
 };
 
-function grid(n: number, dx = 0, dy = 0, taps = 1) {
-  const cells: { x: number; y: number; v: number }[] = [];
-  for (let j = 0; j < n; j++) {
-    for (let i = 0; i < n; i++) {
-      // Average `taps`×`taps` points inside the cell — a coarse pixel blurs fine detail.
-      let sum = 0;
-      for (let a = 0; a < taps; a++) {
-        for (let b = 0; b < taps; b++) {
-          sum += scene((i + (a + 0.5) / taps) / n + dx, (j + (b + 0.5) / taps) / n + dy);
-        }
-      }
-      cells.push({ x: i, y: j, v: +(sum / (taps * taps)).toFixed(3) });
-    }
-  }
-  return cells;
-}
+const S = 168; // side of each plane before projection
+const COARSE = 6;
+const FINE = 30;
+const GAP = 52; // vertical distance between observation planes
+const BASE_GAP = 88; // clear air between the lowest observation and the resolved plane
+const F = 0.36; // vertical foreshortening of the isometric view (flatter than true 30°)
+const r3 = (n: number) => +n.toFixed(2);
 
-const COARSE = 7;
-const FINE = 28;
-const shift = 1 / COARSE / 2;
-const frames = [
-  { cells: grid(COARSE, 0, 0, 4), ox: 0, oy: 0 },
-  { cells: grid(COARSE, shift, 0, 4), ox: 14, oy: 12 },
-  { cells: grid(COARSE, 0, shift, 4), ox: 28, oy: 24 },
-  { cells: grid(COARSE, shift, shift, 4), ox: 42, oy: 36 },
+// Coarse observation: each cell averages the scene under it, sampled at a sub-cell shift.
+function coarse(dx: number, dy: number) {
+  const out: { x: number; y: number; v: number }[] = [];
+  const c = S / COARSE;
+  for (let j = 0; j < COARSE; j++)
+    for (let i = 0; i < COARSE; i++) {
+      let sum = 0;
+      for (let a = 0; a < 4; a++)
+        for (let b = 0; b < 4; b++) sum += scene((i + (a + 0.5) / 4 + dx) / COARSE, (j + (b + 0.5) / 4 + dy) / COARSE);
+      out.push({ x: r3(i * c), y: r3(j * c), v: sum / 16 });
+    }
+  return { cells: out, size: c };
+}
+const shifts = [
+  [0, 0],
+  [0.5, 0],
+  [0, 0.5],
+  [0.5, 0.5],
 ];
-const fine = grid(FINE);
-const S = 140; // frame size in px
-const cs = S / COARSE;
-const fs = S / FINE;
+const layers = shifts.map(([dx, dy], k) => ({
+  ...coarse(dx, dy),
+  k,
+  lift: BASE_GAP + (shifts.length - 1 - k) * GAP,
+  ox: r3(dx * 7),
+  oy: r3(dy * 7),
+}));
+
+// Resolved plane: a halftone — dot radius follows the scene.
+const step = S / FINE;
+const dots: { x: number; y: number; r: number }[] = [];
+for (let j = 0; j < FINE; j++)
+  for (let i = 0; i < FINE; i++) {
+    const v = scene((i + 0.5) / FINE, (j + 0.5) / FINE);
+    if (v > 0.06) dots.push({ x: r3((i + 0.5) * step), y: r3((j + 0.5) * step), r: r3(0.35 + v * step * 0.5) });
+  }
+
+// Isometric projection of the unit plane; the origin of each plane is its top corner.
+const ISO = `matrix(0.866 ${F} -0.866 ${F} 0 0)`;
+const W = S * 1.732;
+const H = 2 * F * S;
+const top = 14;
+const baseY = top + BASE_GAP + (shifts.length - 1) * GAP;
+const cx = W / 2 + 8;
+const viewW = W + 16;
+const viewH = baseY + H + 14;
+// Projected corners (left, right, bottom) used for the guide lines.
+const corners = [
+  [cx - 0.866 * S, F * S],
+  [cx + 0.866 * S, F * S],
+  [cx, 2 * F * S],
+];
 ---
 
-<figure class="burst">
-  <svg viewBox="0 0 420 204" role="img" aria-label={t('hero.visual.caption')} class="block h-auto w-full">
-    <!-- low-resolution observations, each sampled at a slightly different offset -->
-    {frames.map((f, k) => (
-      <g transform={`translate(${f.ox} ${f.oy})`} class="frame" style={`--k:${k}`}>
-        <rect width={S} height={S} rx="3" class="frame-bg" />
-        {f.cells.map((c) => (
-          <rect
-            x={c.x * cs + 0.75}
-            y={c.y * cs + 0.75}
-            width={cs - 1.5}
-            height={cs - 1.5}
-            rx="1.5"
-            fill="currentColor"
-            opacity={(0.06 + c.v * 0.6).toFixed(3)}
-          />
-        ))}
-        <rect width={S} height={S} rx="3" class="frame-edge" />
-      </g>
-    ))}
-    <!-- arrow -->
-    <g class="arrow" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M204 100h36M232 92l8 8-8 8" />
-    </g>
-    <!-- restored image -->
-    <g transform="translate(264 30)">
-      <rect width={S} height={S} rx="3" class="frame-bg" />
-      {/* cells overlap slightly so no hairline seams show between neighbours */}
-      {fine.map((c) => (
-        <rect
-          x={c.x * fs}
-          y={c.y * fs}
-          width={fs + 0.45}
-          height={fs + 0.45}
-          class="fine"
-          opacity={(0.04 + c.v * 0.92).toFixed(3)}
-        />
+<div class="burst" aria-hidden="true">
+  <svg viewBox={`0 0 ${r3(viewW)} ${r3(viewH)}`} class="block h-auto w-full" focusable="false">
+    {/* guides: each observation projects straight down onto the resolved plane */}
+    <g class="guides">
+      {corners.map(([x, y]) => (
+        <line x1={r3(x)} y1={r3(top + y)} x2={r3(x)} y2={r3(baseY + y)} />
       ))}
-      <rect width={S} height={S} rx="3" class="frame-edge strong" />
     </g>
-    <text x="0" y="199" class="cap">
-      {t('hero.visual.observations')} ×4
-    </text>
-    <text x="264" y="199" class="cap">
-      {t('hero.visual.result')}
-    </text>
+
+    {/* resolved plane */}
+    <g transform={`translate(${r3(cx)} ${baseY})`}>
+      <g transform={ISO}>
+        <rect width={S} height={S} class="plane base" />
+        {dots.map((d) => (
+          <circle cx={d.x} cy={d.y} r={d.r} class="dot" />
+        ))}
+        <rect width={S} height={S} class="rim base" />
+      </g>
+    </g>
+
+    {/* observations, drawn from the lowest up so nearer planes overlap farther ones */}
+    {layers
+      .slice()
+      .reverse()
+      .map((l) => (
+        <g class="layer" style={`--k:${l.k}`}>
+          <g transform={`translate(${r3(cx)} ${baseY - l.lift})`}>
+            <g transform={ISO}>
+              <g transform={`translate(${l.ox} ${l.oy})`}>
+                <rect width={S} height={S} class="plane" />
+                {l.cells.map((c) => (
+                  <rect
+                    x={c.x + 1}
+                    y={c.y + 1}
+                    width={r3(l.size - 2)}
+                    height={r3(l.size - 2)}
+                    rx="1.5"
+                    class="cell"
+                    opacity={r3(0.04 + c.v * 0.42)}
+                  />
+                ))}
+                <rect width={S} height={S} class="rim" />
+              </g>
+            </g>
+          </g>
+        </g>
+      ))}
   </svg>
-  <figcaption class="mt-3 text-[0.8125rem] leading-relaxed text-muted">
-    {t('hero.visual.caption')}
-    <span class="block text-[0.75rem]">{t('hero.visual.note')}</span>
-  </figcaption>
-</figure>
+</div>
 
 <style>
-  .burst svg {
-    color: var(--c-ink);
-  }
-  .frame-bg {
+  .plane {
     fill: var(--c-bg);
+    fill-opacity: 0.86;
   }
-  .frame-edge {
+  .plane.base {
+    fill: var(--c-accent-soft);
+    fill-opacity: 0.55;
+  }
+  .rim {
     fill: none;
     stroke: var(--c-line-strong);
-    stroke-width: 1;
+    stroke-width: 0.9;
+    vector-effect: non-scaling-stroke;
   }
-  .frame-edge.strong {
+  .rim.base {
     stroke: var(--c-accent);
-    stroke-width: 1.25;
+    stroke-width: 1.2;
   }
-  .fine {
+  .cell {
+    fill: var(--c-ink);
+  }
+  .dot {
     fill: var(--c-accent);
   }
-  .arrow {
-    stroke: var(--c-muted);
+  .guides line {
+    stroke: var(--c-line-strong);
+    stroke-width: 1;
+    stroke-dasharray: 2 4;
+    vector-effect: non-scaling-stroke;
   }
-  .cap {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    fill: var(--c-muted);
-  }
-  /* One gentle settle on load — the frames slide into their stacked offsets. */
+  /* The planes drift a few pixels, each on its own phase — quiet, and off when motion is reduced. */
   @media (prefers-reduced-motion: no-preference) {
-    .frame {
-      animation: settle 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-      animation-delay: calc(var(--k) * 90ms);
+    .layer {
+      animation: drift 7s ease-in-out infinite;
+      animation-delay: calc(var(--k) * -1.4s);
     }
-    @keyframes settle {
-      from {
-        opacity: 0;
-        translate: calc(var(--k) * -10px) calc(var(--k) * -8px);
+    @keyframes drift {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-5px);
       }
     }
   }

@@ -167,7 +167,10 @@ test.describe('home', () => {
     await expect(photo).toBeVisible();
     await expect(photo).toHaveAttribute('alt', 'Kento Kawai');
     await expect.poll(() => photo.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
-    await expect(page.locator('figure.burst svg')).toBeVisible();
+    await expect(page.locator('.burst svg')).toBeVisible();
+    // the illustration is decorative: hidden from assistive technology, no caption
+    await expect(page.locator('.burst')).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.locator('.burst')).toHaveText('');
   });
 
   test('share button copies the link where the share sheet is unavailable', async ({ page, browserName }) => {
