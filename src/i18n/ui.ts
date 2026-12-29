@@ -139,7 +139,7 @@ export const ui = {
     'publications.bibtex': 'BibTeX',
     'publications.copy': 'コピー',
     'publications.copied': 'コピーしました',
-    'publications.kind.challenge-report': 'チャレンジ報告',
+    'publications.kind.challenge-report': 'コンペティション報告論文',
     'publications.kind.preprint': 'プレプリント',
     'publications.kind.thesis': '学位論文',
     'projects.label': 'Projects',

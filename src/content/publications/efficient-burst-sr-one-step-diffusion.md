@@ -48,6 +48,9 @@ draft: false
 <!--
 Verified on 2026-12-29 against CVF Open Access, arXiv:2507.13607 and the NTIRE 2025 site.
 The "1.6%" figure is quoted from the paper's abstract.
+Pages: 864-873 is the CVF proceedings pagination (printed on the CVF PDF, which this entry links to).
+IEEE Xplore paginates the same paper as 855-864 (DOI 10.1109/CVPRW67362.2025.00090). Both are correct
+for their edition; cite the one that matches the version you reference.
 No thumbnail is set: the CVF PDF grants no reuse licence. The arXiv version is CC BY 4.0, so a
 figure from it may be used with attribution (see docs/CONTENT_GUIDE.md → "Publication thumbnail").
 -->

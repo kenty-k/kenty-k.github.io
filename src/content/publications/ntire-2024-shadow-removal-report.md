@@ -7,7 +7,9 @@ authors:
   - Zongwei Wu
   - Cailian Chen
   - Radu Timofte
-  - et al. (incl. Kento Kawai, team IIM TTI)
+  - …
+  - Kento Kawai
+  - …
 venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW) — NTIRE
 venueShort: CVPR Workshops 2024 (NTIRE)
 year: 2024
@@ -21,8 +23,7 @@ summary:
 pdfUrl: https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/papers/Vasluianu_NTIRE_2024_Image_Shadow_Removal_Challenge_Report_CVPRW_2024_paper.pdf
 githubUrl: https://github.com/kenty-k/ShadowRemoval_IIM_2024
 featured: false
-# DRAFT: found while verifying the CVPRW 2025 paper (team list in the PDF names Kento Kawai,
-# IIM lab, Toyota Technological Institute). It was not in the brief, so it stays unpublished
-# until Kento confirms he wants it listed. Set `draft: false` to publish.
-draft: true
+# Confirmed by Kento on 2026-12-29. The full author list (about 100 people: organisers and
+# participating teams) is abbreviated; no ranking is stated because it was not verified.
+draft: false
 ---

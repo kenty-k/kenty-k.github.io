@@ -127,10 +127,11 @@ test.describe('home', () => {
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
   });
 
-  test('the verified publication is listed; the draft is not', async ({ page }) => {
+  test('verified publications are listed with the author highlighted', async ({ page }) => {
     await page.goto('/en/');
-    const pub = page.locator('[data-publication]');
-    await expect(pub).toHaveCount(1);
+    const pubs = page.locator('[data-publication]');
+    await expect(pubs).toHaveCount(2);
+    const pub = pubs.first(); // featured paper comes first
     await expect(
       pub.getByRole('heading', { name: 'Efficient Burst Super-Resolution with One-step Diffusion' }),
     ).toBeVisible();
@@ -138,18 +139,26 @@ test.describe('home', () => {
     await expect(pub.getByRole('link', { name: /Paper \(PDF\)/ })).toHaveAttribute('href', /openaccess\.thecvf\.com/);
     await pub.getByText('BibTeX').click();
     await expect(pub.locator('pre')).toContainText('@InProceedings{Kawai_2025_CVPR');
-    await expect(page.getByText('Shadow Removal')).toHaveCount(0);
+    const report = pubs.nth(1);
+    await expect(report.getByText('Challenge report', { exact: true })).toBeVisible();
+    await expect(report.locator('strong', { hasText: 'Kento Kawai' })).toBeVisible();
   });
 
-  test('unset contact details are hidden, never faked', async ({ page }) => {
+  test('configured contact details are shown; unset ones are hidden, never faked', async ({ page }) => {
     await page.goto('/en/');
     const contact = page.locator('#contact');
+    await expect(contact.locator('[data-contact="email"] a')).toHaveAttribute('href', 'mailto:kentokawai3@gmail.com');
+    await expect(contact.locator('[data-contact="github"] a')).toHaveAttribute('href', 'https://github.com/kenty-k');
     await expect(contact.locator('[data-contact="orimiru"]')).toBeVisible();
-    for (const key of ['email', 'linkedin', 'github', 'googleScholar']) {
+    await expect(contact.locator('[data-contact-pending]')).toHaveCount(0);
+    await expect(contact.locator('[data-contact="linkedin"] a')).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/kento-kawai-80744936a/',
+    );
+    for (const key of ['googleScholar', 'x']) {
       await expect(contact.locator(`[data-contact="${key}"]`)).toHaveCount(0);
     }
-    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
-    await expect(page.locator('a[href*="linkedin.com"]')).toHaveCount(0);
+    await expect(page.locator('a[href*="scholar.google"]')).toHaveCount(0);
   });
 
   test('no profile photo placeholder is shown when none is configured', async ({ page }) => {
@@ -266,7 +275,9 @@ test.describe('quick profile card', () => {
     expect(text).toContain('河合 健斗');
     expect(text).toContain('https://orimiru.github.io/vision-playground/');
     expect(text.trimEnd()).toMatch(/END:VCARD$/);
-    expect(text).not.toMatch(/^(TEL|ADR|BDAY|EMAIL|ORG)[;:]/m);
+    expect(text).toContain('EMAIL;TYPE=INTERNET:kentokawai3@gmail.com');
+    expect(text).toContain('https://github.com/kenty-k');
+    expect(text).not.toMatch(/^(TEL|ADR|BDAY|ORG)[;:]/m);
     expect(text).not.toMatch(/toyota\.co\.jp/i);
   });
 });

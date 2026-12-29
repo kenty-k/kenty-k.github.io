@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 — 2026-12-29
+
+- Public URL set to `https://kenty-k.github.io/`; e-mail, LinkedIn and GitHub links added.
+- NTIRE 2024 Image Shadow Removal Challenge Report published (was a draft).
+- Lab name added to the education entry; page-number difference between CVF and IEEE documented.
+
 ## 0.1.0 — 2026-12-29
 
 First complete version.

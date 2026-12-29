@@ -31,10 +31,9 @@ WebKit のテストがライブラリ不足で起動しないときは `npm run 
 
 ## 未完了・次の作業
 
-1. 本人から `docs/MISSING_INFO.md` の A（公開前に必要）と B（判断）の回答をもらう。
-2. 回答を `src/config/site.config.json`、`src/config/profile.ts`、該当の Markdown に反映。
-3. 本人の指示があれば `docs/DEPLOYMENT.md` の手順で公開。
-4. 公開後に QR コードを生成し、実機で確認。
+1. プロフィール写真が `src/assets/profile/` に置かれたら、`profile.ts` の `photo` にファイル名を設定し、スクリーンショットで確認する。
+2. 本人の指示があれば `docs/DEPLOYMENT.md` の手順で公開（公開先は `kenty-k/kenty-k.github.io`）。
+3. 公開後に実機で確認し、`qr/` の QR コードをスマホで読み取ってから名刺に使う。
 
 ## 動作確認の結果
 
