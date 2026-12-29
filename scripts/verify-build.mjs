@@ -63,8 +63,16 @@ for (const p of pages.filter((p) => p.file.startsWith('ja/'))) {
 // 4. Image metadata: EXIF/GPS must not ship.
 for (const f of files.filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f))) {
   const buf = readFileSync(f);
-  if (buf.includes(Buffer.from('Exif\0\0')) && buf.includes(Buffer.from('GPS')))
-    warnings.push(`${relative(dist, f)} may contain EXIF GPS data`);
+  if (buf.includes(Buffer.from('Exif\0\0')))
+    errors.push(`${relative(dist, f)} contains EXIF metadata — export the image without metadata`);
+}
+
+// 4b. Source images are public once the repository is: no EXIF there either.
+for (const f of walk(join(root, 'src/assets')).filter(
+  (f) => /\.(jpe?g|png|webp|avif|heic)$/i.test(f) && !/\/IMG_/.test(f),
+)) {
+  if (readFileSync(f).includes(Buffer.from('Exif\0\0')))
+    errors.push(`${relative(root, f)} contains EXIF metadata — re-export it without metadata before committing`);
 }
 
 // 5. Public URL.

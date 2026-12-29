@@ -161,9 +161,12 @@ test.describe('home', () => {
     await expect(page.locator('a[href*="scholar.google"]')).toHaveCount(0);
   });
 
-  test('no profile photo placeholder is shown when none is configured', async ({ page }) => {
+  test('profile photo is shown and loads', async ({ page }) => {
     await page.goto('/en/');
-    await expect(page.locator('[data-profile-photo]')).toHaveCount(0);
+    const photo = page.locator('[data-profile-photo]');
+    await expect(photo).toBeVisible();
+    await expect(photo).toHaveAttribute('alt', 'Kento Kawai');
+    await expect.poll(() => photo.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
     await expect(page.locator('figure.burst svg')).toBeVisible();
   });
 
@@ -243,7 +246,8 @@ test.describe('quick profile card', () => {
         await expect(page.locator(`[data-card="${key}"]`)).toBeInViewport({ ratio: 1 });
       }
       await expect(page.locator('[data-card="demo"]')).toHaveAttribute('href', /count-anything\?sample=tools$/);
-      await expect(page.locator('[data-monogram]')).toBeVisible();
+      await expect(page.locator('[data-profile-photo]')).toBeVisible();
+      await expect(page.locator('[data-monogram]')).toHaveCount(0);
       await expectNoOverflow(page);
     });
   }

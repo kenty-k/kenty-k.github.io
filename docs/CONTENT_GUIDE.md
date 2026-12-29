@@ -26,10 +26,16 @@ beliefs: # 「ミッション」などの行。増減できる
 
 ## 2. プロフィール写真を入れる・変える
 
-1. 写真を `src/assets/profile/` に置く（例: `kento.jpg`。正方形に近いもの、1000px 以上推奨）。
-2. `src/config/profile.ts` の `photo: ''` を `photo: 'kento.jpg'` にする。
+スマホで撮った写真には、撮影場所（GPS）・機種・日時が埋め込まれています。**元のファイルはコミットしない**でください（公開リポジトリに載ると誰でも読めます）。`src/assets/profile/IMG_*` は git の対象外にしてあります。
 
-Hero の上と Quick Profile に自動で表示されます。画像はビルド時に変換され、EXIF（位置情報など）は残りません。外すときは `photo: ''` に戻します。
+1. 元の写真を `src/assets/profile/` に置く（例: `IMG_0208.jpeg`）。
+2. 顔と肩が入る正方形に切り抜き、メタデータを除いた 1200px の写しを作る。数値（左・上・一辺。向きを直した後の画素）は写真に合わせて変える。
+   ```bash
+   node -e "import('sharp').then(({default: s}) => s('src/assets/profile/IMG_0208.jpeg').rotate().extract({left:1500,top:2060,width:1660,height:1660}).resize(1200,1200).jpeg({quality:88,mozjpeg:true}).toFile('src/assets/profile/kento.jpg'))"
+   ```
+3. `src/config/profile.ts` の `photo` に写しのファイル名を書く（`photo: 'kento.jpg'`）。
+
+Hero の上と Quick Profile に自動で表示されます。メタデータが残った画像があると `npm run build` が止まります。外すときは `photo: ''` に戻します（頭文字の円に戻ります）。
 
 ## 3. 連絡先・リンクを変える
 

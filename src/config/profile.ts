@@ -23,7 +23,7 @@ export const profile = {
    * Profile photo. Put the file in src/assets/profile/ and set its file name here,
    * e.g. 'kento.jpg'. With '' the layouts fall back to a typographic monogram.
    */
-  photo: '',
+  photo: 'kento.jpg',
 
   links: {
     /** Personal e-mail (not the employer's). Example: 'name@example.com' */

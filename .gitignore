@@ -22,3 +22,9 @@ qr/
 .vscode/
 .idea/
 dist-e2e/
+
+# Original photos straight from a phone carry EXIF (GPS, device, date): never commit them.
+# Export a cropped copy without metadata instead (docs/CONTENT_GUIDE.md, section 2).
+src/assets/profile/IMG_*
+src/assets/profile/*.HEIC
+src/assets/profile/*.heic

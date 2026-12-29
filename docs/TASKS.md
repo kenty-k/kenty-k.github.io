@@ -5,7 +5,6 @@
 ## 本人の対応待ち（`MISSING_INFO.md`）
 
 - [ ] 公開してよいかの指示（push・リポジトリ作成・Pages の有効化）
-- [ ] プロフィール写真のアップロード（`src/assets/profile/`）
 - [ ] Orimiru の GitHub リンク先の確認（A-1）、GitHub のプロフィール文の更新（A-2）
 
 ## 公開時にやること（`DEPLOYMENT.md`）
