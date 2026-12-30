@@ -63,8 +63,7 @@ export const ui = {
     'exploring.business': 'Business',
     'contact.label': 'Contact',
     'contact.title': "Let's connect.",
-    'contact.body':
-      'Tell me what you are trying to do and where you got stuck. We can work out what to test next.',
+    'contact.body': 'Tell me what you are trying to do and where you got stuck. We can work out what to test next.',
     'contact.pending':
       "If we've met, please use the contact details we exchanged. More ways to reach me will be listed here.",
     'contact.email': 'Email',
