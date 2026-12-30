@@ -7,17 +7,6 @@ intro: >-
 metaDescription: >-
   Kento Kawai is an AI & robotics research engineer working on computer vision and robot
   learning, and the maker of Orimiru, a set of hands-on AI demos.
-beliefs:
-  - label: Mission
-    text: Expand what manufacturing can do, through AI robotics research rooted in the factory floor.
-  - label: Direction
-    text: >-
-      Use foundation models to improve both how robots represent the world and the data they
-      learn from, so that learning stays robust to changing environments with far less data.
-  - label: Philosophy
-    text: >-
-      Data volume matters. So do how representations are designed and which experiences a robot
-      learns from.
 ---
 
 I'm an AI and robotics research engineer at Toyota Motor Corporation, with a background in
