@@ -2,8 +2,8 @@
 title: Orimiru
 titleJa: オリミル
 tagline:
-  en: Weaving perspectives into clarity.
-  ja: 視点を織り重ね、世界を鮮明に。
+  en: Reducing technical uncertainty so you can decide what to try next.
+  ja: 技術的な不確実性を減らし、アイデアを次の段階へ進める。
 category: Computer Vision
 featured: true
 order: 1
@@ -11,13 +11,12 @@ status: published
 independent: true
 description:
   en: >-
-    Orimiru is my independent project for exploring what computer vision can do. Its name joins
-    two Japanese verbs, oru (to weave) and miru (to see), and the idea comes from my
-    earlier research on super-resolution: combine several views or observations, and things that were
-    invisible become clear. To explore how AI could be used across industries, I build demos
-    that you can try directly in a browser.
+    Orimiru is my independent project. Its name combines the Japanese verbs for weaving and
+    seeing, a nod to my research on combining multiple images to reveal detail. I start with
+    a question from everyday work, then build a small prototype to test it. Computer vision
+    is my specialty, but the task determines which tools I use.
   ja: >-
-    Orimiru は、コンピュータビジョンを中心にAI技術の可能性を探る個人プロジェクトです。名前は「織る」と「見る」から。複数の視点や観測を組み合わせると、見えなかったものが見えてくる——超解像の研究で得たこの考え方が原点になっています。さまざまな業界でAIがどう役立つかを探るために、ブラウザからそのまま体験できるデモを作っています。
+    Orimiruは「織る」と「見る」を組み合わせた個人プロジェクトです。複数の画像を重ねて細部を復元する超解像の研究が原点です。現場の疑問を出発点に、画像認識を軸にしながら、課題に合った技術を選んで小さく試します。
 technologies:
   - SAM 2.1
   - DINOv2
@@ -42,8 +41,8 @@ spotlight:
     en: Featured demo
     ja: 注目のデモ
   description:
-    en: Tap one object in the photo. Every similar object is found and counted.
-    ja: 数えたいものを1つタップするだけ。似たものをすべて見つけて数えます。
+    en: Could a photo help with a stock count? Tap one item and see which others are counted or missed.
+    ja: 棚卸しで、写真からどこまで数えられるでしょうか。見本を1つタップして、何が数えられ、何が見落とされたかを確認できます。
   steps:
     - en: Open the demo — a sample photo of a crowded vegetable stand is already loaded.
       ja: デモを開くと、野菜が山積みになった売り場のサンプル写真が表示されます。

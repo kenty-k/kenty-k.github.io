@@ -1,9 +1,9 @@
 ---
 headline: Exploring how machines perceive, learn, and interact with the physical world.
 intro: >-
-  I work on robot learning for the manufacturing floor, with a background in computer vision
-  and image restoration. In my own time I build AI demos you can try in a browser — counting,
-  measuring and reading things from photos.
+  I study robot learning for manufacturing, drawing on my background in image restoration.
+  In my independent project, Orimiru, I build small prototypes to explore practical questions,
+  often using computer vision.
 metaDescription: >-
   Kento Kawai is an AI & robotics research engineer working on computer vision and robot
   learning, and the maker of Orimiru, a set of hands-on AI demos.
@@ -27,7 +27,4 @@ My research interests sit at the intersection of visual perception, robot learni
 real-world applications of AI. I'm particularly interested in how robots can learn efficiently
 from limited experience and adapt when their environment changes.
 
-Outside of my professional work, I build interactive AI applications and enjoy exploring how
-technology can solve practical problems across different industries. I want to be an engineer
-who understands both the technology and the business it serves — which is why I like meeting
-people from other fields and hearing about the problems they actually face.
+My work on Orimiru starts with a conversation about what someone is trying to do and where they get stuck. Take counting inventory from a photo. Do the counts go wrong when items overlap, or when the lighting changes? I use small prototypes to test one condition at a time and show where an approach works and where it falls short.
