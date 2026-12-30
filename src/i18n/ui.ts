@@ -158,7 +158,7 @@ export const ui = {
     'exploring.business': '事業',
     'contact.label': 'Contact',
     'contact.title': 'お話ししましょう。',
-    'contact.body': '試したいアイデアや、うまくいかなかったことをお聞かせください。何を確かめれば次に進めるか、一緒に考えます。',
+    'contact.body': '試したいことや、つまずいた点を教えてください。次に何を試すか、一緒に考えます。',
     'contact.pending':
       'お会いした際に交換した連絡先から、お気軽にご連絡ください。連絡先はこのページにも順次掲載します。',
     'contact.email': 'メール',
