@@ -53,17 +53,17 @@ spotlight:
       ja: 似たものがハイライトされ、数が表示されます。類似度を動かして調整できます。
   note:
     en: >-
-      Works on the provided sample images. The heavy AI processing is precomputed on a local GPU;
+      Works on the provided sample images. The heavy AI processing is computed in advance;
       the matching and counting respond instantly in your browser, with no server.
     ja: >-
-      用意されたサンプル画像で動作します。重いAI処理はあらかじめローカルGPUで計算しておき、似たものを探して数える部分は、サーバーなしでブラウザ上ですぐに反応します。
+      用意されたサンプル画像で動作します。重いAI処理はあらかじめ計算しておき、似たものを探して数える部分は、サーバーなしでブラウザ上ですぐに反応します。
   url: https://orimiru.github.io/vision-playground/playground/count-anything?sample=vegetable-stand
 demosNote:
   en: >-
-    These demos work on provided sample images: the heavy AI processing is precomputed on a
-    local GPU, and you explore the results interactively in your browser, with no server.
+    These demos work on provided sample images: the heavy AI processing is computed in advance,
+    and you explore the results interactively in your browser, with no server.
     Motion Coach is the exception — it runs on your device with your camera.
-  ja: どのデモも、用意したサンプル画像で動きます。重いAI処理はあらかじめローカルGPUで計算してあり、その結果をブラウザ上で操作して確かめる仕組みです（サーバーなし）。Motion Coach だけは、お使いの端末のカメラでその場で動きます。
+  ja: どのデモも、用意したサンプル画像で動きます。重いAI処理はあらかじめ計算してあり、その結果をブラウザ上で操作して確かめる仕組みです（サーバーなし）。Motion Coach だけは、お使いの端末のカメラでその場で動きます。
 demos:
   - title: Spot the Difference
     description:

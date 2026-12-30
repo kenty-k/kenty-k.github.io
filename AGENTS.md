@@ -22,9 +22,10 @@ built and how to reach him.
    independent personal project.
 4. **Privacy**: no home address, phone number, birthday, employer contact details, EXIF location.
    No analytics, trackers or third-party requests (fonts are self-hosted). No secrets in git.
-5. **Honest demo wording**: Orimiru demos use AI results precomputed on a local GPU and explored
+5. **Honest demo wording**: Orimiru demos use AI results computed in advance and explored
    interactively in the browser. Do not write "runs AI in your browser", do not claim accuracy, do not
-   call the code open source (no licence chosen).
+   call the code open source (no licence chosen). Do not name hardware (GPU models, machines) on the
+   site: it adds nothing for visitors and invites questions about whose equipment it is.
 6. **Git**: this repository only. Never touch other repositories, `git config --global`, SSH config or
    existing remotes. Use the personal identity already set with `git config --local`. **Do not push,
    create GitHub repositories, enable Pages, change DNS, buy anything or edit real accounts** unless Kento
