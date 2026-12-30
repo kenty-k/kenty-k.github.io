@@ -2,38 +2,24 @@
 //   node scripts/generate-og.mjs
 // Text is drawn with the fonts installed on this machine, so run it again and look at the
 // result after changing the name or role. The outputs are committed.
+import { readFileSync } from 'node:fs';
 import sharp from 'sharp';
 
 const root = new URL('..', import.meta.url).pathname;
 const { profile } = await import('../src/config/profile.ts');
 
-// The same figure as the hero illustration (src/lib/burst.ts), drawn with the light palette.
-const { burst } = await import('../src/lib/burst.ts');
+// The same figure as the hero illustration (src/lib/rings.ts): thin displaced rings around the logo.
+const { rings } = await import('../src/lib/rings.ts');
+const markData = readFileSync(`${root}src/assets/logo/mark.png`).toString('base64');
 const figure = () => {
-  const { S, ISO, top, baseY, cx, corners, layers, dots, r3 } = burst;
-  const guides = corners
+  const { C, MARK, markOffset, ghosts } = rings;
+  const thin = ghosts
     .map(
-      ([x, y]) =>
-        `<line x1="${r3(x)}" y1="${r3(top + y)}" x2="${r3(x)}" y2="${r3(baseY + y)}" stroke="#c9c5bb" stroke-dasharray="2 4"/>`,
+      (g) =>
+        `<ellipse cx="${C + g.dx}" cy="${C + g.dy}" rx="${g.rx}" ry="${g.ry}" transform="rotate(${g.rot} ${C + g.dx} ${C + g.dy})" fill="none" stroke="${g.accent ? '#2a5aa7' : '#c9c5bb'}" stroke-width="1.3" opacity="${g.accent ? 0.6 : 1}"/>`,
     )
     .join('');
-  const base = `<g transform="translate(${r3(cx)} ${baseY})"><g transform="${ISO}"><rect width="${S}" height="${S}" fill="#e6edf8" fill-opacity=".55"/>${dots
-    .map((d) => `<circle cx="${d.x}" cy="${d.y}" r="${d.r}" fill="#2a5aa7"/>`)
-    .join('')}<rect width="${S}" height="${S}" fill="none" stroke="#2a5aa7" stroke-width="1.2"/></g></g>`;
-  const planes = layers
-    .slice()
-    .reverse()
-    .map(
-      (l) =>
-        `<g transform="translate(${r3(cx)} ${baseY - l.lift})"><g transform="${ISO}"><g transform="translate(${l.ox} ${l.oy})"><rect width="${S}" height="${S}" fill="#faf9f6" fill-opacity=".86"/>${l.cells
-          .map(
-            (c) =>
-              `<rect x="${c.x + 1}" y="${c.y + 1}" width="${r3(l.size - 2)}" height="${r3(l.size - 2)}" rx="1.5" fill="#1c1d1f" opacity="${r3(0.04 + c.v * 0.42)}"/>`,
-          )
-          .join('')}<rect width="${S}" height="${S}" fill="none" stroke="#c9c5bb" stroke-width=".9"/></g></g></g>`,
-    )
-    .join('');
-  return guides + base + planes;
+  return `${thin}<image x="${markOffset}" y="${markOffset}" width="${MARK}" height="${MARK}" href="data:image/png;base64,${markData}"/>`;
 };
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -47,7 +33,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
     <text x="80" y="494" font-size="36" font-weight="500">and interact with the physical world.</text>
     <text x="80" y="566" font-size="24" fill="#5c6066">Computer Vision · Robot Learning · Physical AI</text>
   </g>
-  <g transform="translate(790 62) scale(1.22)">${figure()}</g>
+  <g transform="translate(752 95) scale(1.1)">${figure()}</g>
 </svg>`;
 await sharp(Buffer.from(og)).png({ compressionLevel: 9 }).toFile(`${root}public/og.png`);
 

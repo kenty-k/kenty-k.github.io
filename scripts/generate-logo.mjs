@@ -15,7 +15,7 @@ if (!source) throw new Error(`put the logo artwork (dark on white) in ${dir}`);
 // White → transparent: alpha is the darkness of each pixel; colour is the artwork's own ink.
 const trimmed = await sharp(`${dir}${source}`).flatten({ background: '#ffffff' }).trim({ threshold: 20 }).toBuffer();
 const { data, info } = await sharp(trimmed)
-  .resize(512, 512, { fit: 'contain', background: '#ffffff' })
+  .resize(1024, 1024, { fit: 'contain', background: '#ffffff' })
   .removeAlpha()
   .raw()
   .toBuffer({ resolveWithObject: true });

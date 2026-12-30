@@ -1,14 +1,14 @@
 // Re-take the Orimiru demo screenshot used on the Projects section.
 //   node scripts/capture-orimiru.mjs [x y]     (x, y = where to tap inside the photo, 0–1)
-// The screenshot shows Kento's own public demo site; the sample photo in it is CC0
-// (Wikimedia Commons "Tools 66.jpg"). Review the PNG before committing it.
+// The screenshot shows Kento's own public demo site; the sample photo in it is a U.S. Department
+// of Agriculture photo (public domain). Review the PNG before committing it.
 import { chromium } from '@playwright/test';
 
 const URL =
-  'https://orimiru.github.io/vision-playground/playground/count-anything?sample=tools&lang=' +
+  'https://orimiru.github.io/vision-playground/playground/count-anything?sample=vegetable-stand&lang=' +
   (process.env.DEMO_LANG ?? 'en');
 const OUT = new globalThis.URL('../src/assets/projects/orimiru-count-anything.png', import.meta.url).pathname;
-const [fx = 0.085, fy = 0.52] = process.argv.slice(2).map(Number);
+const [fx = 0.36, fy = 0.6] = process.argv.slice(2).map(Number);
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, locale: 'en-US' });

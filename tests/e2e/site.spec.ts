@@ -116,7 +116,7 @@ test.describe('home', () => {
     await expect(project.getByText('Independent project ·')).toBeVisible();
     await expect(project.locator('[data-cta="spotlight"]')).toHaveAttribute(
       'href',
-      'https://orimiru.github.io/vision-playground/playground/count-anything?sample=tools',
+      'https://orimiru.github.io/vision-playground/playground/count-anything?sample=vegetable-stand',
     );
     await expect(project.locator('[data-cta="project"]')).toHaveAttribute(
       'href',
@@ -252,7 +252,10 @@ test.describe('quick profile card', () => {
       for (const key of ['demo', 'vcard', 'full']) {
         await expect(page.locator(`[data-card="${key}"]`)).toBeInViewport({ ratio: 1 });
       }
-      await expect(page.locator('[data-card="demo"]')).toHaveAttribute('href', /count-anything\?sample=tools$/);
+      await expect(page.locator('[data-card="demo"]')).toHaveAttribute(
+        'href',
+        /count-anything\?sample=vegetable-stand$/,
+      );
       await expect(page.locator('[data-profile-photo]')).toBeVisible();
       await expect(page.locator('[data-monogram]')).toHaveCount(0);
       await expectNoOverflow(page);

@@ -25,17 +25,17 @@ technologies:
   - React
   - TypeScript
   - Static site (no server)
-demoUrl: https://orimiru.github.io/vision-playground/playground/count-anything?sample=tools
+demoUrl: https://orimiru.github.io/vision-playground/playground/count-anything?sample=vegetable-stand
 projectUrl: https://orimiru.github.io/vision-playground/
 githubUrl: https://github.com/orimiru/vision-playground
 image: ../../assets/projects/orimiru-count-anything.png
 imageAlt:
-  en: Screenshot of the Count Anything demo — a photo of hand tools in which similar tools are highlighted and counted.
-  ja: Count Anything デモの画面。工具が並んだ写真の上で、似た工具がハイライトされ、数が表示されている。
+  en: Screenshot of the Count Anything demo — a market stall piled with squash, in which the squash of one kind are highlighted.
+  ja: Count Anything デモの画面。野菜が山積みになった売り場の写真の上で、同じ種類の野菜がハイライトされている。
 imageCaption:
-  en: One tap on a single wrench (white outline) — and all six are found.
-  ja: レンチを1本タップしただけで（白い輪郭）、6本すべてが見つかります。
-imageCredit: 'Sample photo: “Tools 66” by Wilfredo Rodríguez, Wikimedia Commons, CC0.'
+  en: One tap on a single squash (white outline) picks out 33 of the same kind, even in a crowded pile.
+  ja: 1本タップしただけで（白い輪郭）、重なり合った山の中から同じ種類の野菜が33個見つかります。
+imageCredit: 'Sample photo: U.S. Department of Agriculture (Flickr), public domain.'
 spotlight:
   title: Count Anything
   label:
@@ -45,8 +45,8 @@ spotlight:
     en: Tap one object in the photo. Every similar object is found and counted.
     ja: 数えたいものを1つタップするだけ。似たものをすべて見つけて数えます。
   steps:
-    - en: Open the demo — a sample photo of tools is already loaded.
-      ja: デモを開くと、工具のサンプル写真が表示されます。
+    - en: Open the demo — a sample photo of a crowded vegetable stand is already loaded.
+      ja: デモを開くと、野菜が山積みになった売り場のサンプル写真が表示されます。
     - en: Tap any one object you want to count.
       ja: 数えたいものを1つタップします。
     - en: Similar objects light up and the count appears. Adjust the similarity to refine it.
@@ -57,7 +57,7 @@ spotlight:
       the matching and counting respond instantly in your browser, with no server.
     ja: >-
       用意されたサンプル画像で動作します。重いAI処理はあらかじめローカルGPUで計算しておき、似たものを探して数える部分は、サーバーなしでブラウザ上ですぐに反応します。
-  url: https://orimiru.github.io/vision-playground/playground/count-anything?sample=tools
+  url: https://orimiru.github.io/vision-playground/playground/count-anything?sample=vegetable-stand
 demosNote:
   en: >-
     These demos work on provided sample images: the heavy AI processing is precomputed on a

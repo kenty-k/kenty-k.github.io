@@ -39,7 +39,7 @@ export const profile = {
   },
 
   /** Main "try it" destination used by the hero and the Quick Profile card. */
-  demoUrl: 'https://orimiru.github.io/vision-playground/playground/count-anything?sample=tools',
+  demoUrl: 'https://orimiru.github.io/vision-playground/playground/count-anything?sample=vegetable-stand',
 } as const;
 
 export type LinkKey = keyof typeof profile.links;

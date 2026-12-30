@@ -1,110 +1,74 @@
 ---
 /**
  * Hero illustration — purely decorative, no caption.
- * Four coarse, slightly shifted samplings of one scene float above the plane they
- * resolve into: the idea behind burst super-resolution, drawn as an isometric stack.
- * The geometry lives in src/lib/burst.ts (shared with the link-preview image).
+ * Thin, displaced rings drift around the logo's bold ring and settle into it:
+ * many slightly different observations, one clear form. Geometry: src/lib/rings.ts.
  */
+import mark from '../assets/logo/mark.png';
+import { rings } from '../lib/rings.ts';
 
-import { burst } from '../lib/burst.ts';
-
-const { S, ISO, top, baseY, cx, viewW, viewH, corners, layers, dots, r3 } = burst;
+const { SIZE, C, ghosts, MARK } = rings;
+const inset = `${((SIZE - MARK) / 2 / SIZE) * 100}%`;
+const mask = `url(${mark.src}) center / contain no-repeat`;
 ---
 
 <div class="burst" aria-hidden="true">
-  <svg viewBox={`0 0 ${r3(viewW)} ${r3(viewH)}`} class="block h-auto w-full" focusable="false">
-    {/* guides: each observation projects straight down onto the resolved plane */}
-    <g class="guides">
-      {corners.map(([x, y]) => (
-        <line x1={r3(x)} y1={r3(top + y)} x2={r3(x)} y2={r3(baseY + y)} />
-      ))}
-    </g>
-
-    {/* resolved plane */}
-    <g transform={`translate(${r3(cx)} ${baseY})`}>
-      <g transform={ISO}>
-        <rect width={S} height={S} class="plane base" />
-        {dots.map((d) => (
-          <circle cx={d.x} cy={d.y} r={d.r} class="dot" />
-        ))}
-        <rect width={S} height={S} class="rim base" />
+  <svg viewBox={`0 0 ${SIZE} ${SIZE}`} focusable="false">
+    {ghosts.map((g) => (
+      <g class="ghost" style={`--dx:${g.dx}px; --dy:${g.dy}px; --k:${g.k}`}>
+        <ellipse
+          cx={C + g.dx}
+          cy={C + g.dy}
+          rx={g.rx}
+          ry={g.ry}
+          transform={`rotate(${g.rot} ${C + g.dx} ${C + g.dy})`}
+          class:list={[g.accent && 'accent']}
+        />
       </g>
-    </g>
-
-    {/* observations, drawn from the lowest up so nearer planes overlap farther ones */}
-    {layers
-      .slice()
-      .reverse()
-      .map((l) => (
-        <g class="layer" style={`--k:${l.k}`}>
-          <g transform={`translate(${r3(cx)} ${baseY - l.lift})`}>
-            <g transform={ISO}>
-              <g transform={`translate(${l.ox} ${l.oy})`}>
-                <rect width={S} height={S} class="plane" />
-                {l.cells.map((c) => (
-                  <rect
-                    x={c.x + 1}
-                    y={c.y + 1}
-                    width={r3(l.size - 2)}
-                    height={r3(l.size - 2)}
-                    rx="1.5"
-                    class="cell"
-                    opacity={r3(0.04 + c.v * 0.42)}
-                  />
-                ))}
-                <rect width={S} height={S} class="rim" />
-              </g>
-            </g>
-          </g>
-        </g>
-      ))}
+    ))}
   </svg>
+  <span class="mark" style={`inset:${inset}; mask:${mask}; -webkit-mask:${mask};`}></span>
 </div>
 
 <style>
-  .plane {
-    fill: var(--c-bg);
-    fill-opacity: 0.86;
+  .burst {
+    position: relative;
+    aspect-ratio: 1;
   }
-  .plane.base {
-    fill: var(--c-accent-soft);
-    fill-opacity: 0.55;
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
   }
-  .rim {
+  ellipse {
     fill: none;
     stroke: var(--c-line-strong);
-    stroke-width: 0.9;
+    stroke-width: 1.1;
     vector-effect: non-scaling-stroke;
   }
-  .rim.base {
+  ellipse.accent {
     stroke: var(--c-accent);
-    stroke-width: 1.2;
+    opacity: 0.6;
   }
-  .cell {
-    fill: var(--c-ink);
+  .mark {
+    position: absolute;
+    background: var(--c-ink);
   }
-  .dot {
-    fill: var(--c-accent);
-  }
-  .guides line {
-    stroke: var(--c-line-strong);
-    stroke-width: 1;
-    stroke-dasharray: 2 4;
-    vector-effect: non-scaling-stroke;
-  }
-  /* The planes drift a few pixels, each on its own phase — quiet, and off when motion is reduced. */
+  /* Each ghost drifts most of the way toward the bold ring and back, on its own phase. */
   @media (prefers-reduced-motion: no-preference) {
-    .layer {
-      animation: drift 7s ease-in-out infinite;
-      animation-delay: calc(var(--k) * -1.4s);
+    .ghost {
+      animation: settle 9s ease-in-out infinite;
+      animation-delay: calc(var(--k) * -1.5s);
     }
-    @keyframes drift {
+    @keyframes settle {
       0%,
       100% {
-        transform: translateY(0);
+        transform: translate(0, 0);
       }
       50% {
-        transform: translateY(-5px);
+        transform: translate(calc(var(--dx) * -0.55), calc(var(--dy) * -0.55));
       }
     }
   }
