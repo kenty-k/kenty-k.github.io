@@ -50,19 +50,20 @@ Add dependencies only when clearly necessary.
 
 ## Commands
 
-| Command                            | Purpose                                                                                    |
-| ---------------------------------- | ------------------------------------------------------------------------------------------ |
-| `npm run dev`                      | dev server at http://localhost:4321                                                        |
-| `npm run build`                    | production build into `dist/` + `scripts/verify-build.mjs` (drafts, placeholders, privacy) |
-| `npm run preview`                  | serve `dist/`                                                                              |
-| `npm run lint` / `npm run format`  | ESLint + Prettier check / write                                                            |
-| `npm run check`                    | `astro check` (types, content schemas)                                                     |
-| `npm run test`                     | unit tests (vCard, site URL, link filtering, QR rules)                                     |
-| `npm run test:e2e`                 | Playwright: 6 viewport sizes in Chromium, 2 in WebKit, against a build in `dist-e2e/`      |
-| `npm run screenshots`              | review screenshots into `screenshots/` (`-- --all` for every size)                         |
-| `npm run generate:qr`              | QR codes (SVG + PNG) into `qr/`                                                            |
-| `node scripts/generate-og.mjs`     | regenerate `public/og.png` and icons                                                       |
-| `node scripts/capture-orimiru.mjs` | re-take the Orimiru demo screenshot                                                        |
+| Command                            | Purpose                                                                                       |
+| ---------------------------------- | --------------------------------------------------------------------------------------------- |
+| `npm run dev`                      | dev server at http://localhost:4321                                                           |
+| `npm run build`                    | production build into `dist/` + `scripts/verify-build.mjs` (drafts, placeholders, privacy)    |
+| `npm run preview`                  | serve `dist/`                                                                                 |
+| `npm run lint` / `npm run format`  | ESLint + Prettier check / write                                                               |
+| `npm run check`                    | `astro check` (types, content schemas)                                                        |
+| `npm run test`                     | unit tests (vCard, site URL, link filtering, QR rules)                                        |
+| `npm run test:e2e`                 | Playwright: 6 viewport sizes in Chromium, 2 in WebKit, against a build in `dist-e2e/`         |
+| `npm run screenshots`              | review screenshots into `screenshots/` (`-- --all` for every size)                            |
+| `npm run generate:qr`              | QR codes (SVG + PNG) into `qr/`                                                               |
+| `npm run sync:orimiru`             | refresh `src/data/orimiru-demos.json` from the live Orimiru site (also runs daily in Actions) |
+| `node scripts/generate-og.mjs`     | regenerate `public/og.png` and icons                                                          |
+| `node scripts/capture-orimiru.mjs` | re-take the Orimiru demo screenshot                                                           |
 
 Before finishing any change: `npm run lint && npm run check && npm run test && npm run build && npm run test:e2e`,
 then look at fresh screenshots for anything visual.

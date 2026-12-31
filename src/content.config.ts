@@ -105,6 +105,15 @@ const projects = defineCollection({
         .optional(),
       /** Scope note shown above the demo list (what the demos can and cannot do). */
       demosNote: bilingual.optional(),
+      /**
+       * true = list the demos from src/data/orimiru-demos.json (kept in step with the live
+       * site by `npm run sync:orimiru`) instead of the hand-written `demos` below.
+       */
+      syncedDemos: z.boolean().default(false),
+      /** Demo ids to leave out of the synced list, e.g. ['robot-rl']. */
+      excludeDemos: z.array(z.string()).default([]),
+      /** Id of the demo shown in the spotlight above the list (not repeated in it). */
+      spotlightDemoId: z.string().optional(),
       /** Further live demos, listed as compact rows. */
       demos: z
         .array(

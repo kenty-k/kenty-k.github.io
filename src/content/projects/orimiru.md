@@ -59,58 +59,13 @@ spotlight:
   url: https://orimiru.github.io/vision-playground/playground/count-anything?sample=vegetable-stand
 demosNote:
   en: >-
-    These demos work on provided sample images: the heavy AI processing is computed in advance,
-    and you explore the results interactively in your browser, with no server.
-    Motion Coach is the exception — it runs on your device with your camera.
-  ja: どのデモも、用意したサンプル画像で動きます。重いAI処理はあらかじめ計算してあり、その結果をブラウザ上で操作して確かめる仕組みです（サーバーなし）。Motion Coach だけは、お使いの端末のカメラでその場で動きます。
-demos:
-  - title: Spot the Difference
-    description:
-      en: Compare two photos taken on different days and see what was added, removed or moved.
-      ja: 別の日に撮った2枚の写真から、増えたもの・消えたもの・動いたものを見つけます。
-    url: https://orimiru.github.io/vision-playground/playground/change-detection
-  - title: Empty Room AI
-    description:
-      en: Tap furniture in a photo of a lived-in room to remove it and see the room empty.
-      ja: 家具をタップして消し、空室になった部屋の姿を確かめられます。
-    url: https://orimiru.github.io/vision-playground/playground/empty-room
-  - title: Measure Anything
-    description:
-      en: Tap two points on a photo and get the real-world length or area.
-      ja: 写真の2点をタップするだけで、実際の長さや面積がわかります。
-    url: https://orimiru.github.io/vision-playground/playground/measure-anything
-  - title: Paper to Excel
-    description:
-      en: A photographed paper form becomes a spreadsheet you can edit.
-      ja: スマホで撮った紙の帳票を、そのまま編集できるExcelにします。
-    url: https://orimiru.github.io/vision-playground/playground/paper-to-excel
-  - title: Find Anything
-    description:
-      en: Pick a word, and the places in the photo that match it light up.
-      ja: 言葉を選ぶと、写真の中でその言葉に合う場所が見つかります。
-    url: https://orimiru.github.io/vision-playground/playground/find-anything
-  - title: Product Studio
-    description:
-      en: An everyday snapshot becomes a shop-ready product image — just pick a background.
-      ja: ふだんのスナップ写真が、背景を選ぶだけで商品画像になります。
-    url: https://orimiru.github.io/vision-playground/playground/product-studio
-  - title: Image to 3D
-    description:
-      en: From a single photo, build a 3D model you can spin with your finger.
-      ja: 写真1枚から、指で回せる立体モデルをつくります。
-    url: https://orimiru.github.io/vision-playground/playground/image-to-3d
-  - title: Video to Manual
-    description:
-      en: Split a work video into steps and draft an illustrated procedure.
-      ja: 作業動画を手順に区切り、写真つき手順書の下書きを作ります。
-    url: https://orimiru.github.io/vision-playground/playground/video-manual
-    beta: true
-  - title: Motion Coach
-    description:
-      en: Move in front of the camera — it tracks your joints and counts reps live.
-      ja: カメラに映るだけで、体の動きを読み取り、関節の角度や回数をその場で数えます。
-    url: https://orimiru.github.io/vision-playground/playground/motion-coach
-    beta: true
+    This list follows the live Orimiru site. Most demos let you explore results computed in
+    advance (AI inference or a recorded simulation) on prepared samples; a few also run on your
+    own photos or camera, on your device. Each demo page says which. No server is involved.
+  ja: この一覧は、公開中の Orimiru のサイトに合わせて更新されます。多くのデモは、用意したサンプルについてあらかじめ計算した結果（AIの推論やシミュレーションの記録）をブラウザ上で操作して確かめるものです。一部は、手元の写真やカメラを使って端末上で動きます。どちらなのかは各デモのページに書いてあります。サーバーは使っていません。
+syncedDemos: true
+excludeDemos: []
+spotlightDemoId: count-anything
 ---
 
 <!-- Demo list verified live on 2026-12-29 (each page returned 200). Re-check before adding more. -->

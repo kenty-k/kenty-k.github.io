@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import syncedDemos from '../../src/data/orimiru-demos.json' with { type: 'json' };
 
 const isNarrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 768;
 
@@ -123,6 +124,11 @@ test.describe('home', () => {
       'https://orimiru.github.io/vision-playground/',
     );
     await expect(page.locator('[data-cta="demo"]')).toHaveAttribute('href', /orimiru\.github\.io/);
+    // the demo list mirrors the snapshot of the live Orimiru site (spotlight demo not repeated)
+    const listed = await project
+      .locator('[data-demo-list] a')
+      .evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    expect(listed).toEqual(syncedDemos.demos.filter((d) => d.id !== 'count-anything').map((d) => d.url));
     const img = project.locator('img').first();
     await img.scrollIntoViewIfNeeded();
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);

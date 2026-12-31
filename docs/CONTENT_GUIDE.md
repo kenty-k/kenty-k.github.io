@@ -110,14 +110,12 @@ image: '' # ../../assets/projects/ファイル名.png
 ---
 ```
 
-Orimiru に新しいデモを足すときは、`src/content/projects/orimiru.md` の `demos:` に 1 件追加します（実際に公開されて動くものだけ）。
+**Orimiru のデモ一覧は自動で同期されます。** 一覧は手で書かず、公開中の Orimiru のサイトから読み取った `src/data/orimiru-demos.json` を表示しています。
 
-```yaml
-- title: New Demo
-  description: { en: One line., ja: 一行の説明。 }
-  url: https://orimiru.github.io/vision-playground/playground/new-demo
-  beta: false
-```
+- 毎日 06:00（日本時間）に GitHub Actions の「Sync Orimiru demos」が Orimiru の Playground ページを読み、変わっていれば一覧を更新して自動で公開します。すぐ反映したいときは、Actions の画面でこのワークフローを「Run workflow」するか、手元で `npm run sync:orimiru` を実行して push します。
+- 載せたくないデモは、`src/content/projects/orimiru.md` の `excludeDemos` に id を書きます（例: `excludeDemos: [robot-rl]`）。id はデモの URL の最後の部分です。
+- 「注目のデモ」（`spotlightDemoId`）は一覧には重ねて出しません。
+- タイトルと説明文は Orimiru のサイトの文言がそのまま入ります。直したいときは Orimiru 側を直します。
 
 デモ画面の画像を撮り直すとき: `node scripts/capture-orimiru.mjs`（撮れた画像を目で確かめてからコミット）。
 

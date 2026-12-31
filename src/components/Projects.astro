@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import synced from '../data/orimiru-demos.json';
 import { pick, useT, type Locale } from '../i18n/index.ts';
 import ExtLink from './ExtLink.astro';
 import Icon from './Icon.astro';
@@ -11,6 +12,32 @@ interface Props {
 const { lang } = Astro.props;
 const t = useT(lang);
 // Only published projects are built; drafts stay in the repository.
+type Project = CollectionEntry<'projects'>['data'];
+/**
+ * Demos to list for a project, in this page's language. With `syncedDemos` they come from the
+ * snapshot of the live Orimiru site (src/data/orimiru-demos.json); otherwise from the Markdown.
+ */
+function demosOf(p: Project) {
+  if (p.syncedDemos) {
+    return synced.demos
+      .filter((d) => d.id !== p.spotlightDemoId && !p.excludeDemos.includes(d.id))
+      .map((d) => ({
+        url: d.url,
+        title: d.title[lang],
+        titleLang: lang === 'ja' && d.title.ja !== d.title.en ? 'ja' : 'en',
+        description: d.description[lang],
+        beta: d.beta,
+      }));
+  }
+  return p.demos.map((d) => ({
+    url: d.url,
+    title: d.title,
+    titleLang: 'en',
+    description: pick(d.description, lang),
+    beta: d.beta,
+  }));
+}
+
 const projects = (await getCollection('projects', ({ data }) => data.status === 'published')).sort(
   (a, b) => Number(b.data.featured) - Number(a.data.featured) || a.data.order - b.data.order,
 );
@@ -93,14 +120,14 @@ const projects = (await getCollection('projects', ({ data }) => data.status === 
           </div>
         )}
 
-        {p.demos.length > 0 && (
+        {demosOf(p).length > 0 && (
           <div class="mt-14">
             <h4 class="label">{t('projects.moreDemos')}</h4>
             {p.demosNote && (
               <p class="mt-3 max-w-prose text-[0.875rem] leading-relaxed text-muted">{pick(p.demosNote, lang)}</p>
             )}
-            <ul class="mt-4 grid gap-x-10 border-t border-line sm:grid-cols-2 xl:grid-cols-3">
-              {p.demos.map((d) => (
+            <ul class="mt-4 grid gap-x-10 border-t border-line sm:grid-cols-2 xl:grid-cols-3" data-demo-list>
+              {demosOf(p).map((d) => (
                 <li class="border-b border-line">
                   <ExtLink
                     href={d.url}
@@ -109,7 +136,7 @@ const projects = (await getCollection('projects', ({ data }) => data.status === 
                     class="group flex h-full items-start justify-between gap-4 py-4"
                   >
                     <span>
-                      <span class="font-medium group-hover:text-accent" lang="en">
+                      <span class="font-medium group-hover:text-accent" lang={d.titleLang}>
                         {d.title}
                       </span>
                       {d.beta && (
@@ -117,9 +144,7 @@ const projects = (await getCollection('projects', ({ data }) => data.status === 
                           {t('projects.beta')}
                         </span>
                       )}
-                      <span class="mt-0.5 block text-[0.875rem] leading-relaxed text-muted">
-                        {pick(d.description, lang)}
-                      </span>
+                      <span class="mt-0.5 block text-[0.875rem] leading-relaxed text-muted">{d.description}</span>
                     </span>
                     <Icon
                       name="external"

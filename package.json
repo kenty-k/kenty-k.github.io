@@ -17,6 +17,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "generate:qr": "node scripts/generate-qr.mjs",
+    "sync:orimiru": "node scripts/sync-orimiru.mjs",
     "screenshots": "node scripts/screenshots.mjs",
     "setup:webkit": "bash scripts/setup-webkit-libs.sh"
   },

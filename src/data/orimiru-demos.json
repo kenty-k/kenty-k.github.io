@@ -1,0 +1,213 @@
+{
+  "source": "https://orimiru.github.io/vision-playground/playground",
+  "demos": [
+    {
+      "id": "empty-room",
+      "url": "https://orimiru.github.io/vision-playground/playground/empty-room",
+      "title": {
+        "en": "Empty Room AI",
+        "ja": "Empty Room AI"
+      },
+      "description": {
+        "en": "Tap furniture in a photo of a lived-in room to remove it and see the room empty.",
+        "ja": "家具を置いたままの部屋の写真から、家具をタップして消し、空室の姿を確かめられます。"
+      },
+      "beta": false
+    },
+    {
+      "id": "cad-agent",
+      "url": "https://orimiru.github.io/vision-playground/playground/cad-agent",
+      "title": {
+        "en": "AI-built CAD Parts",
+        "ja": "AIが設計するCAD部品"
+      },
+      "description": {
+        "en": "From a written request, an AI agent builds a 3D CAD part whose dimensions you can still change.",
+        "ja": "「こんな部品がほしい」という文章から、AIが寸法を変えられる3Dの設計データを組み立てます。"
+      },
+      "beta": false
+    },
+    {
+      "id": "robot-il",
+      "url": "https://orimiru.github.io/vision-playground/playground/robot-il",
+      "title": {
+        "en": "Teach a Robot by Showing",
+        "ja": "見せて教えるロボット"
+      },
+      "description": {
+        "en": "Show a robot arm some demonstrations and it learns to sort from camera images alone. See how the success rate changes with the number of demonstrations — replayed from recorded simulations.",
+        "ja": "お手本の動きを見せるだけで、ロボットアームがカメラ映像から仕分けを覚えます。お手本の数で成功率がどう変わるかを、シミュレーションの記録で確かめられます。"
+      },
+      "beta": false
+    },
+    {
+      "id": "image-to-3d",
+      "url": "https://orimiru.github.io/vision-playground/playground/image-to-3d",
+      "title": {
+        "en": "Image to 3D",
+        "ja": "Image to 3D"
+      },
+      "description": {
+        "en": "From a single photo, AI builds a 3D model you can spin with your finger.",
+        "ja": "写真1枚から、指でぐるぐる回せる立体モデルをAIがつくります。"
+      },
+      "beta": false
+    },
+    {
+      "id": "anomaly-inspect",
+      "url": "https://orimiru.github.io/vision-playground/playground/anomaly-inspect",
+      "title": {
+        "en": "Inspection that learns from good products only",
+        "ja": "良品だけで学ぶ外観検査"
+      },
+      "description": {
+        "en": "An AI that has only ever seen good products finds scratches, chips and stains it was never shown.",
+        "ja": "良品の写真だけを覚えたAIが、見たことのない傷・欠け・汚れを見つけます。"
+      },
+      "beta": false
+    },
+    {
+      "id": "load-rate",
+      "url": "https://orimiru.github.io/vision-playground/playground/load-rate",
+      "title": {
+        "en": "Load Rate",
+        "ja": "Load Rate"
+      },
+      "description": {
+        "en": "How full is the truck bed or roll cage? Measured by camera, as a number.",
+        "ja": "荷台やカゴ台車が「どれくらい埋まっているか」を、カメラで測って数字にします。"
+      },
+      "beta": false
+    },
+    {
+      "id": "product-studio",
+      "url": "https://orimiru.github.io/vision-playground/playground/product-studio",
+      "title": {
+        "en": "Product Studio",
+        "ja": "Product Studio"
+      },
+      "description": {
+        "en": "An everyday snapshot becomes a shop-ready product image — just pick a background.",
+        "ja": "ふだんのスナップ写真が、背景を選ぶだけでネットショップ用の商品画像になります。"
+      },
+      "beta": false
+    },
+    {
+      "id": "pick-and-place",
+      "url": "https://orimiru.github.io/vision-playground/playground/pick-and-place",
+      "title": {
+        "en": "Pick and Place",
+        "ja": "Pick and Place"
+      },
+      "description": {
+        "en": "A camera finds objects and measures their size and orientation; a robot arm picks them up and sorts them — replayed from a recorded simulation.",
+        "ja": "カメラで物を見つけて大きさと向きを測り、ロボットアームがつかんで仕分ける一連の流れを、シミュレーションの記録で体験できます。"
+      },
+      "beta": false
+    },
+    {
+      "id": "robot-rl",
+      "url": "https://orimiru.github.io/vision-playground/playground/robot-rl",
+      "title": {
+        "en": "Robot RL",
+        "ja": "Robot RL"
+      },
+      "description": {
+        "en": "Watch a robot arm learn to grasp and lift by trial and error alone — no demonstrations — and compare it at each stage of training.",
+        "ja": "ロボットアームが、手本なしの試行錯誤だけで「つかんで持ち上げる」動作を身につけていく様子を、学習の段階ごとに見比べられます。"
+      },
+      "beta": false
+    },
+    {
+      "id": "paper-to-excel",
+      "url": "https://orimiru.github.io/vision-playground/playground/paper-to-excel",
+      "title": {
+        "en": "Paper to Excel",
+        "ja": "Paper to Excel"
+      },
+      "description": {
+        "en": "Snap a paper form with your phone. AI reads the table and turns it into a spreadsheet you can edit.",
+        "ja": "紙の帳票をスマホで撮るだけ。AIが表を読み取り、そのまま編集できるExcelにします。"
+      },
+      "beta": false
+    },
+    {
+      "id": "measure-anything",
+      "url": "https://orimiru.github.io/vision-playground/playground/measure-anything",
+      "title": {
+        "en": "Measure Anything",
+        "ja": "Measure Anything"
+      },
+      "description": {
+        "en": "Tap two points on a photo and get the real-world length or area.",
+        "ja": "写真の2点をタップするだけで、実際の長さや面積がわかります。"
+      },
+      "beta": false
+    },
+    {
+      "id": "find-anything",
+      "url": "https://orimiru.github.io/vision-playground/playground/find-anything",
+      "title": {
+        "en": "Find Anything",
+        "ja": "Find Anything"
+      },
+      "description": {
+        "en": "Pick a word. The places in the photo that match it light up.",
+        "ja": "探したいものを言葉で選ぶだけ。写真の中から、その言葉に合う場所を見つけます。"
+      },
+      "beta": false
+    },
+    {
+      "id": "change-detection",
+      "url": "https://orimiru.github.io/vision-playground/playground/change-detection",
+      "title": {
+        "en": "Spot the Difference",
+        "ja": "Spot the Difference"
+      },
+      "description": {
+        "en": "From two photos taken on different days, AI finds what was added, removed or moved.",
+        "ja": "別の日に撮った2枚の写真から、増えたもの・消えたもの・動いたものをAIが見つけます。"
+      },
+      "beta": false
+    },
+    {
+      "id": "count-anything",
+      "url": "https://orimiru.github.io/vision-playground/playground/count-anything",
+      "title": {
+        "en": "Count Anything",
+        "ja": "Count Anything"
+      },
+      "description": {
+        "en": "Tap one object. Every similar object is found and counted.",
+        "ja": "数えたいものを1つタップするだけ。似たものをすべて見つけて数えます。"
+      },
+      "beta": false
+    },
+    {
+      "id": "room-3d",
+      "url": "https://orimiru.github.io/vision-playground/playground/room-3d",
+      "title": {
+        "en": "Room 3D",
+        "ja": "Room 3D"
+      },
+      "description": {
+        "en": "A few hundred photos taken while walking become a 3D model of the space that you can look around in.",
+        "ja": "歩きながら撮った数百枚の写真から、中を見てまわれる空間の3Dモデルをつくります。"
+      },
+      "beta": true
+    },
+    {
+      "id": "motion-coach",
+      "url": "https://orimiru.github.io/vision-playground/playground/motion-coach",
+      "title": {
+        "en": "Motion Coach",
+        "ja": "Motion Coach"
+      },
+      "description": {
+        "en": "AI reads a person's movement from video and turns it into numbers: joint angles, repetitions, tempo and time spent in each posture.",
+        "ja": "動画に映る人の動きをAIが読み取り、関節の角度・回数・テンポ・姿勢の割合を数字にします。"
+      },
+      "beta": true
+    }
+  ]
+}
